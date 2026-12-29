@@ -1515,7 +1515,6 @@
           <a href="#timeline" class="quick-pill glass-pill" data-i18n="navTimeline">Xronologiya</a>
           <a href="#universities" class="quick-pill glass-pill" data-i18n="navUniversities">Universitetlər</a>
           <a href="#voices" class="quick-pill glass-pill" data-i18n="navVoices">Rəylər</a>
-          <a href="#join-2027" class="quick-pill glass-pill" data-i18n="navJoin">Qoşul</a>
         </div>
       </nav>
     </div>
@@ -1814,26 +1813,6 @@
       <div id="voices-carousel" class="carousel-track"></div>
     </section>
 
-    <!-- 9. 2027 JOIN / PARTNER CTA CARD -->
-    <section id="join-2027" class="glass-card cta-card">
-      <h2 class="section-title" data-i18n="ctaTitle">2027-də bizə qoşul</h2>
-      <p class="section-sub" style="max-width:560px; margin:8px auto 0;" data-i18n="ctaSub">
-        Dayanıqlı gələcək qurmaq istəyən gənclər, universitet klubları və tərəfdaş təşkilatlar üçün qapımız açıqdır.
-      </p>
-
-      <div class="cta-actions">
-        <button type="button" id="btn-open-volunteer" class="btn-primary" data-i18n="ctaVolunteer">Könüllü ol (2027)</button>
-        <button type="button" id="btn-open-partner" class="btn-secondary" data-i18n="ctaPartner">Tərəfdaşlıq</button>
-      </div>
-
-      <div class="social-row">
-        <a href="https://instagram.com/sdgyouth.az" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn</a>
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
-        <a href="https://sdgyouth.az" target="_blank" rel="noopener noreferrer" class="social-btn">sdgyouth.az</a>
-      </div>
-    </section>
-
   </main>
 
   <!-- FOOTER -->
@@ -1866,30 +1845,6 @@
     <div class="modal-dialog">
       <button type="button" class="modal-close" data-close-modal="project-modal" aria-label="Close">&times;</button>
       <div id="modal-proj-body"></div>
-    </div>
-  </div>
-
-  <!-- 2027 VOLUNTEER / PARTNER INQUIRY MODAL -->
-  <div id="cta-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cta-title">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" data-close-modal="cta-modal" aria-label="Close">&times;</button>
-      <h3 id="modal-cta-title" style="font-size:1.25rem; font-weight:900; margin-bottom:6px;"></h3>
-      <p id="modal-cta-desc" style="font-size:0.86rem; color:var(--forest-muted); margin-bottom:16px;"></p>
-      <form id="cta-form">
-        <div class="form-group">
-          <label for="cta-name" data-i18n="formName">Ad və Soyad</label>
-          <input id="cta-name" type="text" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label for="cta-email" data-i18n="formEmail">E-poçt ünvanı</label>
-          <input id="cta-email" type="email" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label for="cta-org" data-i18n="formOrg">Universitet / Təşkilat</label>
-          <input id="cta-org" type="text" class="form-control" />
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;" data-i18n="formSubmit">Müraciəti göndər</button>
-      </form>
     </div>
   </div>
 
@@ -2807,30 +2762,6 @@
         const track = document.getElementById('voices-carousel');
         document.getElementById('carousel-prev').addEventListener('click', () => track.scrollBy({ left: -290, behavior: 'smooth' }));
         document.getElementById('carousel-next').addEventListener('click', () => track.scrollBy({ left: 290, behavior: 'smooth' }));
-
-        // 2027 CTA Modals
-        document.getElementById('btn-open-volunteer').addEventListener('click', () => {
-          ctaMode = 'volunteer';
-          document.getElementById('modal-cta-title').textContent = I18N[lang].ctaVolunteer;
-          document.getElementById('modal-cta-desc').textContent = lang === 'az'
-            ? '2027-ci il SDG Youth Community könüllü komandasına qoşulmaq üçün məlumatlarınızı qeyd edin.'
-            : 'Leave your details to join the 2027 SDG Youth Community volunteer team.';
-          openModal('cta-modal');
-        });
-        document.getElementById('btn-open-partner').addEventListener('click', () => {
-          ctaMode = 'partner';
-          document.getElementById('modal-cta-title').textContent = I18N[lang].ctaPartner;
-          document.getElementById('modal-cta-desc').textContent = lang === 'az'
-            ? 'Universitet, QHT və ya korporativ tərəfdaşlıq təklifiniz üçün əlaqə məlumatlarınızı paylaşın.'
-            : 'Share your contact details for university, NGO, or corporate partnership inquiries.';
-          openModal('cta-modal');
-        });
-        document.getElementById('cta-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          e.target.reset();
-          closeModal('cta-modal');
-          showToast(I18N[lang].toastSubmitted);
-        });
 
         // Close modals via X, backdrop, or Escape
         document.querySelectorAll('[data-close-modal]').forEach((btn) => {
