@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SDG Community · Davamiyyət Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-2: #edf3ef;
+    --fg: #102018;
+    --muted: #55695f;
+    --line: #d4e0d9;
+    --accent: #0f6b47;
+    --accent-hover: #0b5638;
+    --accent-fg: #ffffff;
+    --soft: #e3f2eb;
+    --gold: #b88924;
+    --gold-bg: #fbf5e6;
+    --warn: #b42318;
+    --warn-bg: #fef3f2;
+    --shadow: 0 2px 10px rgba(16, 32, 24, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1511;
+      --surface: #13201a;
+      --surface-2: #192a22;
+      --fg: #e8f1ec;
+      --muted: #8fa399;
+      --line: #25382f;
+      --accent: #39c087;
+      --accent-hover: #4ed19a;
+      --accent-fg: #06140e;
+      --soft: #173025;
+      --gold: #e4b956;
+      --gold-bg: #2c2512;
+      --warn: #f97066;
+      --warn-bg: #351614;
+      --shadow: none;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1511;
+    --surface: #13201a;
+    --surface-2: #192a22;
+    --fg: #e8f1ec;
+    --muted: #8fa399;
+    --line: #25382f;
+    --accent: #39c087;
+    --accent-hover: #4ed19a;
+    --accent-fg: #06140e;
+    --soft: #173025;
+    --gold: #e4b956;
+    --gold-bg: #2c2512;
+    --warn: #f97066;
+    --warn-bg: #351614;
+    --shadow: none;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15.5px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 0 max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  /* UN SDG 17-Rəngli İncə Üst Zolaq */
+  .sdg-spectrum {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      #e5243b 0%, #dda63a 12%, #4c9f38 24%, #c5192d 36%,
+      #ff3a21 48%, #26bde2 60%, #fcc30b 72%, #0a97d9 86%, #19486a 100%
+    );
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .wrap.wide { max-width: 1040px; }
+
+  h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 12px; }
+  p { margin: 0; }
+  .hint { color: var(--muted); font-size: 0.88rem; }
+  .small { font-size: 0.8rem; }
+
+  /* Üst Panel & SDG Loqosu */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: max(16px, env(safe-area-inset-top, 0px)) 0 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .sdg-emblem {
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 1px solid var(--accent);
+  }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    background: var(--gold-bg);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .brand-sub { color: var(--muted); font-size: 0.8rem; font-weight: 500; margin-top: 2px; }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn svg { width: 18px; height: 18px; }
+
+  main { display: grid; gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: 1px solid var(--accent);
+    padding: 12px 16px;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  button:hover:not(:disabled) { background: var(--accent-hover); }
+  button:active:not(:disabled) { transform: scale(0.99); }
+  button.secondary { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+  button.secondary:hover:not(:disabled) { background: var(--soft); }
+  button.small { padding: 6px 11px; font-size: 0.82rem; }
+  button.danger { background: transparent; color: var(--warn); border: 1px solid var(--warn); }
+  button.danger:hover:not(:disabled) { background: var(--warn-bg); }
+  button.link {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  button.link:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  label { display: grid; gap: 6px; font-size: 0.86rem; color: var(--muted); min-width: 0; font-weight: 600; }
+  input[type="text"], input[type="password"], input[type="number"], input[type="search"], select, textarea {
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 11px 13px;
+    width: 100%;
+    min-width: 0;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  textarea { min-height: 110px; resize: vertical; }
+
+  .msg {
+    font-size: 0.92rem;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left-width: 4px;
+    background: var(--soft);
+    line-height: 1.45;
+  }
+  .msg.err { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+  .msg.ok { background: var(--soft); border-color: var(--accent); }
+  .msg.loading { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); font-weight: 600; }
+
+  .matches {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+  }
+  .matches li + li { border-top: 1px solid var(--line); }
+  .opt {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    color: var(--fg);
+    border: 0;
+    padding: 12px 14px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .opt:hover { background: var(--soft); color: var(--accent); }
+  .opt::after { content: "→"; opacity: 0.5; }
+  .matches .none { padding: 14px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+  .chosen-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chosen-header strong { font-size: 1.25rem; font-weight: 800; display: block; margin-top: 2px; }
+
+  .vol-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .metric-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+  }
+  .metric-box span { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric-box b { display: block; font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .metric-box.gold b { color: var(--gold); }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .pill.in { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+  .pill.missed { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+  .pill.gold { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); }
+
+  .state-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .live-clock {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--fg);
+  }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .actions button { padding: 16px 14px; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  @media (max-width: 440px) { .actions { grid-template-columns: 1fr; } }
+  #result { margin-top: 14px; }
+
+  details { margin-top: 16px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--fg); }
+  details ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 5px; }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-2);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { background: var(--surface); color: var(--fg); border: 1px solid var(--line); padding: 9px 14px; font-size: 0.88rem; }
+  .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .tiles { grid-template-columns: 1fr; } }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 14px 16px; }
+  .tile b { display: block; font-size: 1.65rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+  .stack { display: grid; gap: 14px; min-width: 0; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .row > label { flex: 1 1 160px; }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    color: var(--fg);
+  }
+  .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+
+  .hlist { display: grid; gap: 8px; }
+  .hrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .hrow b { font-size: 0.92rem; }
+
+  footer {
+    max-width: 680px;
+    margin: 32px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  footer a:hover { text-decoration: underline; }
+</style>
+<script>
+  try {
+    var t = localStorage.getItem('sdg_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sdg-spectrum" aria-hidden="true"></div>
+
+<div class="wrap" id="shell">
+  <header class="top">
+    <div class="brand">
+      <!-- SDG Community Emblem (17-Segment Sustainable Development Ring + Location Pin) -->
+      <span class="sdg-emblem" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+          <circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="2.6" stroke-dasharray="3.1 1.4" />
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="2" />
+          <circle cx="16" cy="16" r="1.8" fill="currentColor" />
+        </svg>
+      </span>
+      <div class="brand-text">
+        <div class="brand-title">
+          <span>SDG Community</span>
+          <span class="brand-tag">DİM · Davamiyyət</span>
+        </div>
+        <span class="brand-sub">Dayanıqlı İnkişaf Məqsədləri · Könüllü Qeydiyyat Sistemi</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="refresh-btn" class="icon-btn" type="button" title="Məlumatı yenilə" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      </button>
+      <button id="theme" class="icon-btn" type="button" title="Görünüşü dəyiş">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <p id="banner" class="msg err" role="alert" hidden></p>
+
+    <!-- Könüllü Bölməsi -->
+    <section id="view-vol" class="stack">
+      <div>
+        <h1>Davamiyyət Qeydiyyatı</h1>
+        <p class="hint">Siyahıdan adınızı seçin. Məkana daxil olduqda giriş, ayrılarkən isə çıxış qeyd edin.</p>
+      </div>
+
+      <div class="card" id="pick">
+        <div id="picker">
+          <label for="q">Könüllü axtarışı (Ad Soyad)
+            <input id="q" type="search" autocomplete="off" placeholder="Adınızı yazın və ya siyahıdan seçin...">
+          </label>
+          <ul id="matches" class="matches"></ul>
+        </div>
+
+        <div id="chosen" hidden>
+          <div class="chosen-header">
+            <div>
+              <span class="hint small">Seçilmiş könüllü</span>
+              <strong id="chosen-name"></strong>
+            </div>
+            <button id="change" class="link" type="button">Adı dəyiş</button>
+          </div>
+
+          <div class="vol-metrics">
+            <div class="metric-box gold">
+              <span>Bu həftə (B.e – Bazar)</span>
+              <b id="weekly-hours-val">0.0 saat</b>
+            </div>
+            <div class="metric-box">
+              <span>Ümumi təsdiqlənmiş</span>
+              <b id="total-hours-val">0.0 saat</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="panel" hidden>
+        <div class="state-bar">
+          <div id="state"></div>
+          <div class="live-clock" id="live-clock"></div>
+        </div>
+
+        <div class="actions">
+          <button id="b-in" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Məkana giriş
+          </button>
+          <button id="b-out" type="button" class="secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Məkandan çıxış
+          </button>
+        </div>
+
+        <div id="result" role="status" aria-live="polite"></div>
+        <p id="place-note" class="hint small" style="margin-top:14px; font-weight:600;"></p>
+
+        <details>
+          <summary>GPS ilə bağlı çətinlik yaşayırsınız?</summary>
+          <ol>
+            <li>Telefonun parametrlərindən <b>Məkan (GPS)</b> xidmətini aktivləşdirin.</li>
+            <li>Brauzer ünvan sətrindəki kilid işarəsinə toxunub bu sayt üçün <b>Məkan icazəsi</b> verin.</li>
+            <li>Bina daxilindəsinizsə, pəncərəyə yaxınlaşın və ya bir neçə addım açıq sahəyə çıxın.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="card" id="hist-card" hidden>
+        <h2>Son Fəaliyyət Tarixçəniz</h2>
+        <div id="hist" class="hlist"></div>
+      </div>
+    </section>
+
+    <!-- Admin Bölməsi -->
+    <section id="view-admin" class="stack" hidden>
+      <div id="admin-login" class="card stack" style="max-width:440px; margin: 0 auto; width: 100%;">
+        <div>
+          <h1 id="login-title">Koordinator Girişi</h1>
+          <p id="login-hint" class="hint">SDG Community koordinator və təşkilatçıları üçün idarəetmə paneli.</p>
+        </div>
+        <form id="login-form" class="stack">
+          <label for="pin">Admin PIN
+            <input id="pin" type="password" autocomplete="current-password" inputmode="numeric" required placeholder="PIN kodunu daxil edin">
+          </label>
+          <div id="pin2-wrap" hidden>
+            <label for="pin2">PIN-i təkrar daxil edin
+              <input id="pin2" type="password" autocomplete="new-password" inputmode="numeric" placeholder="Təkrar daxil edin">
+            </label>
+          </div>
+          <button id="login-btn" type="submit">Panelə daxil ol</button>
+          <p id="login-msg" class="msg err" hidden></p>
+        </form>
+      </div>
+
+      <div id="admin-app" class="stack" hidden>
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <div>
+            <h1 style="margin:0">Admin İdarəetməsi</h1>
+            <p class="hint small" id="admin-week-label"></p>
+          </div>
+          <button id="logout" type="button" class="secondary small">Çıxış</button>
+        </div>
+
+        <div class="tabs" role="tablist" id="admin-tabs">
+          <button class="tab" role="tab" aria-selected="true" data-tab="stat">Statistika və Jurnal</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="vols">Könüllülər və Həftəlik Saatlar</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="cfg">Məkan və Təhlükəsizlik</button>
+        </div>
+        <div id="admin-body" class="stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© SDG Community · Könüllü İdarəetmə Sistemi</span>
+    <a id="switch" href="#admin">Admin paneli →</a>
+  </footer>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxptgF8aoL3etPJpzctCNu3Ae0jihkGfprYpIKcR3FV1OwxO-y6Xa3te7HErIZqUd3zUA/exec';
+
+let state = {
+  volunteers: [],
+  selectedVol: null,
+  isInside: false,
+  config: null,
+  adminPin: null,
+  adminData: null,
+  isBusy: false,
+  clockTimer: null
+};
+
+function getDeviceId() {
+  let id = localStorage.getItem('sdg_dev_id');
+  if (!id) {
+    id = 'DEV_' + Math.random().toString(36).substring(2, 11);
+    localStorage.setItem('sdg_dev_id', id);
+  }
+  return id;
+}
+
+async function apiCall(action, payload = {}) {
+  payload.action = action;
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+function getCoords() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve({ lat: null, lng: null, acc: 9999 });
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy }),
+      () => resolve({ lat: null, lng: null, acc: 9999 }),
+      { enableHighAccuracy: true, timeout: 14000, maximumAge: 0 }
+    );
+  });
+}
+
+function updateClock() {
+  const el = document.getElementById('live-clock');
+  if (!el) return;
+  const now = new Date();
+  el.innerText = now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+async function initApp() {
+  if (!state.clockTimer) {
+    updateClock();
+    state.clockTimer = setInterval(updateClock, 1000);
+  }
+  try {
+    const data = await apiCall('init');
+    if (data.ok) {
+      state.volunteers = data.volunteers;
+      state.config = data;
+      renderVolunteerList(state.volunteers);
+      document.getElementById('place-note').innerText = data.place ? `📍 Aktiv Məkan: ${data.place} (Radius: ${data.radius} m)` : '';
+
+      const savedVolId = localStorage.getItem('sdg_selected_vid');
+      if (savedVolId) {
+        const found = state.volunteers.find(v => v.id === savedVolId);
+        if (found) selectVolunteer(found);
+      }
+    } else {
+      showError(data.message || 'Məlumat alınarkən xəta baş verdi.');
+    }
+  } catch (err) {
+    showError('Serverlə əlaqə qurulmadı. İnternet bağlantınızı yoxlayın.');
+  }
+}
+
+function showError(msg) {
+  const b = document.getElementById('banner');
+  b.innerText = msg;
+  b.hidden = false;
+}
+
+function renderVolunteerList(list) {
+  const m = document.getElementById('matches');
+  m.innerHTML = '';
+  if (!list.length) {
+    m.innerHTML = '<li class="none">Könüllü tapılmadı</li>';
+    return;
+  }
+  list.forEach(v => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt';
+    btn.innerText = v.name;
+    btn.onclick = () => selectVolunteer(v);
+    li.appendChild(btn);
+    m.appendChild(li);
+  });
+}
+
+document.getElementById('q').addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase();
+  const filtered = state.volunteers.filter(v => v.name.toLowerCase().includes(query));
+  renderVolunteerList(filtered);
+});
+
+async function selectVolunteer(vol) {
+  state.selectedVol = vol;
+  localStorage.setItem('sdg_selected_vid', vol.id);
+  document.getElementById('picker').hidden = true;
+  document.getElementById('chosen').hidden = false;
+  document.getElementById('chosen-name').innerText = vol.name;
+  document.getElementById('panel').hidden = false;
+  document.getElementById('refresh-btn').hidden = false;
+  await refreshStatus();
+}
+
+document.getElementById('refresh-btn').onclick = () => {
+  if (state.selectedVol) refreshStatus();
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.selectedVol && window.location.hash !== '#admin') {
+    refreshStatus();
+  }
+});
+
+document.getElementById('change').onclick = () => {
+  if (state.isInside) {
+    alert('Siz hal-hazırda məkandasınız. Başqa ada keçmək üçün əvvəlcə "Məkandan çıxış" qeyd etməlisiniz!');
+    return;
+  }
+  state.selectedVol = null;
+  state.isInside = false;
+  localStorage.removeItem('sdg_selected_vid');
+  document.getElementById('picker').hidden = false;
+  document.getElementById('chosen').hidden = true;
+  document.getElementById('panel').hidden = true;
+  document.getElementById('hist-card').hidden = true;
+  document.getElementById('refresh-btn').hidden = true;
+  document.getElementById('result').innerText = '';
+  document.getElementById('result').className = '';
+};
+
+async function refreshStatus() {
+  if (!state.selectedVol) return;
+  const res = await apiCall('status', { vid: state.selectedVol.id });
+  if (res.ok) {
+    state.isInside = !!res.inside;
+
+    const st = document.getElementById('state');
+    st.innerHTML = res.inside
+      ? `<span class="pill in">MƏKANDASINIZ</span> <span class="hint small">${res.since}-dən bəri aktiv</span>`
+      : `<span class="pill">MƏKANDAN KƏNARDA</span>`;
+
+    document.getElementById('weekly-hours-val').innerText = res.weeklyHours || '0.0 saat';
+    document.getElementById('total-hours-val').innerText = res.totalHours || '0.0 saat';
+    document.getElementById('b-in').disabled = res.inside || state.isBusy;
+    document.getElementById('b-out').disabled = !res.inside || state.isBusy;
+
+    if (res.history && res.history.length) {
+      document.getElementById('hist-card').hidden = false;
+      document.getElementById('hist').innerHTML = res.history.map(h => {
+        let pillClass = 'pill';
+        if (h.status === 'İçəridə') pillClass = 'pill in';
+        if (h.status === 'Çıxış qeyd olunmayıb') pillClass = 'pill missed';
+        if (h.status === 'Admin düzəlişi') pillClass = 'pill gold';
+        return `
+          <div class="hrow">
+            <div>
+              <b>${h.date}</b>
+              <div class="hint small">${h.inT} – ${h.outT || 'davam edir'}</div>
+            </div>
+            <div><span class="${pillClass}">${h.dur || h.status}</span></div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      document.getElementById('hist-card').hidden = true;
+    }
+  }
+}
+
+async function handlePunch(type) {
+  if (state.isBusy) return;
+  state.isBusy = true;
+
+  const btnIn = document.getElementById('b-in');
+  const btnOut = document.getElementById('b-out');
+  const resBox = document.getElementById('result');
+
+  btnIn.disabled = true;
+  btnOut.disabled = true;
+  resBox.className = 'msg loading';
+  resBox.innerText = 'GPS koordinatları yoxlanılır və qeydiyyat aparılır...';
+
+  try {
+    const pos = await getCoords();
+    const res = await apiCall(type === 'in' ? 'checkin' : 'checkout', {
+      vid: state.selectedVol.id,
+      device: getDeviceId(),
+      lat: pos.lat,
+      lng: pos.lng,
+      acc: pos.acc
+    });
+
+    if (res.ok) {
+      resBox.className = 'msg ok';
+      resBox.innerText = res.message;
+      if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+      await refreshStatus();
+    } else {
+      resBox.className = 'msg err';
+      resBox.innerText = res.message;
+      btnIn.disabled = state.isInside;
+      btnOut.disabled = !state.isInside;
+    }
+  } catch (err) {
+    resBox.className = 'msg err';
+    resBox.innerText = 'Şəbəkə bağlantısında problem yarandı. Yenidən cəhd edin.';
+    btnIn.disabled = state.isInside;
+    btnOut.disabled = !state.isInside;
+  } finally {
+    state.isBusy = false;
+  }
+}
+
+document.getElementById('b-in').onclick = () => handlePunch('in');
+document.getElementById('b-out').onclick = () => handlePunch('out');
+
+document.getElementById('theme').onclick = () => {
+  const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', curr);
+  localStorage.setItem('sdg_theme', curr);
+};
+
+/* ======================= Admin Bölməsi ======================= */
+
+const shell = document.getElementById('shell');
+const viewVol = document.getElementById('view-vol');
+const viewAdmin = document.getElementById('view-admin');
+const switchBtn = document.getElementById('switch');
+
+function checkHash() {
+  if (window.location.hash === '#admin') {
+    shell.classList.add('wide');
+    viewVol.hidden = true;
+    viewAdmin.hidden = false;
+    switchBtn.href = '#';
+    switchBtn.innerText = '← Könüllü rejiminə qayıt';
+    checkAdminState();
+  } else {
+    shell.classList.remove('wide');
+    viewVol.hidden = false;
+    viewAdmin.hidden = true;
+    switchBtn.href = '#admin';
+    switchBtn.innerText = 'Admin paneli →';
+  }
+}
+window.onhashchange = checkHash;
+
+async function checkAdminState() {
+  const res = await apiCall('adminState');
+  if (res.ok && !res.pinSet) {
+    document.getElementById('login-title').innerText = 'Admin PIN Təyin Edin';
+    document.getElementById('login-hint').innerText = 'Sistem üçün ən azı 4 rəqəmli yeni təhlükəsiz PIN yaradın.';
+    document.getElementById('pin2-wrap').hidden = false;
+  }
+}
+
+document.getElementById('login-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const pin = document.getElementById('pin').value;
+  const pin2Wrap = document.getElementById('pin2-wrap');
+  const errBox = document.getElementById('login-msg');
+
+  if (!pin2Wrap.hidden) {
+    const pin2 = document.getElementById('pin2').value;
+    if (pin !== pin2) {
+      errBox.innerText = 'Daxil edilən PIN-lər uyğun gəlmir.';
+      errBox.hidden = false;
+      return;
+    }
+    const res = await apiCall('adminSetupPin', { newPin: pin });
+    if (!res.ok) {
+      errBox.innerText = res.message;
+      errBox.hidden = false;
+      return;
+    }
+  }
+
+  const loginRes = await apiCall('adminLogin', { pin: pin });
+  if (loginRes.ok) {
+    state.adminPin = pin;
+    errBox.hidden = true;
+    document.getElementById('admin-login').hidden = true;
+    document.getElementById('admin-app').hidden = false;
+    loadAdminTab('stat');
+  } else {
+    errBox.innerText = loginRes.message;
+    errBox.hidden = false;
+  }
+};
+
+document.getElementById('logout').onclick = () => {
+  state.adminPin = null;
+  document.getElementById('admin-login').hidden = false;
+  document.getElementById('admin-app').hidden = true;
+  document.getElementById('pin').value = '';
+};
+
+document.querySelectorAll('#admin-tabs .tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('#admin-tabs .tab').forEach(t => t.setAttribute('aria-selected', 'false'));
+    tab.setAttribute('aria-selected', 'true');
+    loadAdminTab(tab.getAttribute('data-tab'));
+  };
+});
+
+async function loadAdminTab(name) {
+  const body = document.getElementById('admin-body');
+  body.innerHTML = '<p class="hint">Məlumatlar yüklənir...</p>';
+  const res = await apiCall('adminData', { pin: state.adminPin });
+  if (!res.ok) return body.innerHTML = `<p class="msg err">${res.message}</p>`;
+  state.adminData = res;
+  document.getElementById('admin-week-label').innerText = `Cari həftənin başlanğıcı: ${res.weekStart}`;
+
+  if (name === 'stat') {
+    const insideCount = res.sessions.filter(s => s.status === 'İçəridə').length;
+    const activeVols = res.volunteers.filter(v => v.active).length;
+    body.innerHTML = `
+      <div class="tiles">
+        <div class="tile"><b>${activeVols} / ${res.volunteers.length}</b><span>Aktiv könüllü</span></div>
+        <div class="tile"><b>${insideCount}</b><span>Hal-hazırda məkandadır</span></div>
+        <div class="tile"><b>${res.totalSessionCount}</b><span>Ümumi sessiya</span></div>
+      </div>
+      <h2>Son Davamiyyət Jurnalı</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Ad Soyad</th>
+              <th>Tarix</th>
+              <th>Giriş</th>
+              <th>Çıxış</th>
+              <th>Müddət</th>
+              <th>Status</th>
+              <th>Əməliyyat</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${res.sessions.slice(0, 50).map(s => `
+              <tr>
+                <td><b>${s.name}</b></td>
+                <td>${s.date}</td>
+                <td>${s.inT}</td>
+                <td>${s.outT || '-'}</td>
+                <td>${s.dur || '0'}</td>
+                <td><span class="pill ${s.status === 'İçəridə' ? 'in' : (s.status === 'Çıxış qeyd olunmayıb' ? 'missed' : (s.status === 'Admin düzəlişi' ? 'gold' : ''))}">${s.status}</span></td>
+                <td>
+                  ${(s.status === 'Çıxış qeyd olunmayıb' || s.status === 'İçəridə')
+                    ? `<button class="secondary small" onclick="promptAdjustSession('${s.id}', '${s.name}')">Düzəliş et</button>`
+                    : '-'}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (name === 'vols') {
+    const sortedVols = [...res.volunteers].sort((a, b) => b.weeklyMins - a.weeklyMins || b.totalMins - a.totalMins);
+    body.innerHTML = `
+      <div class="card stack">
+        <label>Yeni könüllü əlavə et (Hər sətirə bir ad)
+          <textarea id="new-vols-input" placeholder="Məsələn:&#10;Kamran Əliyev&#10;Leyla Məmmədova"></textarea>
+        </label>
+        <div><button id="add-vols-btn" type="button">Siyahıya əlavə et</button></div>
+      </div>
+
+      <h2>Könüllülərin Həftəlik və Ümumi Saatları</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Ad Soyad</th>
+              <th>Bu Həftə (${res.weekStart})</th>
+              <th>Ümumi Saat</th>
+              <th>Status</th>
+              <th>İdarəetmə</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sortedVols.map(v => `
+              <tr>
+                <td><b>${v.name}</b></td>
+                <td><span class="pill gold">${v.weeklyHours}</span></td>
+                <td><span class="pill in">${v.totalHours}</span></td>
+                <td>${v.active ? 'Aktiv' : 'Deaktiv'}</td>
+                <td style="white-space:nowrap;">
+                  <button class="secondary small" onclick="toggleVolActive('${v.id}', ${!v.active})">${v.active ? 'Deaktiv et' : 'Aktiv et'}</button>
+                  <button class="link" onclick="renameVol('${v.id}', '${v.name.replace(/'/g, "\\'")}')">Adı dəyiş</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById('add-vols-btn').onclick = async () => {
+      const txt = document.getElementById('new-vols-input').value;
+      const names = txt.split('\n').map(s => s.trim()).filter(Boolean);
+      if (names.length) {
+        const addRes = await apiCall('adminAddVolunteers', { pin: state.adminPin, names: names });
+        alert(addRes.message);
+        loadAdminTab('vols');
+        initApp();
+      }
+    };
+  } else if (name === 'cfg') {
+    const c = res.settings;
+    body.innerHTML = `
+      <div class="card stack">
+        <label>Məkan adı (Könüllülərə görünən başlıq)
+          <input id="cfg-place" type="text" value="${c.place || ''}">
+        </label>
+        <div class="row">
+          <label>Enlem (Latitude)
+            <input id="cfg-lat" type="text" value="${c.lat ?? ''}">
+          </label>
+          <label>Uzunluq (Longitude)
+            <input id="cfg-lng" type="text" value="${c.lng ?? ''}">
+          </label>
+        </div>
+        <div>
+          <button id="cfg-loc-btn" class="secondary small" type="button">📍 İndiki GPS koordinatlarımı götür</button>
+        </div>
+        <div class="row">
+          <label>İcazə verilən radius (metr)
+            <input id="cfg-rad" type="number" value="${c.radius || 150}">
+          </label>
+          <label>Maksimum GPS xətası (metr)
+            <input id="cfg-acc" type="number" value="${c.maxAcc || 100}">
+          </label>
+        </div>
+        <div class="row">
+          <label>Minimum qalma müddəti (saniyə)
+            <input id="cfg-min-s" type="number" value="${c.minStay || 60}">
+          </label>
+          <label>Maksimum açıq sessiya (saat)
+            <input id="cfg-max-h" type="number" value="${c.maxHours || 4}">
+          </label>
+        </div>
+        <label class="check-row">
+          <input id="cfg-gps" type="checkbox" ${c.gps ? 'checked' : ''}>
+          <span>Giriş zamanı GPS məkan yoxlaması tələb olunsun</span>
+        </label>
+        <label class="check-row">
+          <input id="cfg-gps-out" type="checkbox" ${c.gpsOut ? 'checked' : ''}>
+          <span>Çıxış zamanı da GPS məkan yoxlaması tələb olunsun</span>
+        </label>
+        <label class="check-row">
+          <input id="cfg-one-dev" type="checkbox" ${c.oneDevice ? 'checked' : ''}>
+          <span>Bir cihazdan eyni anda yalnız bir könüllü daxil ola bilsin</span>
+        </label>
+        <div style="margin-top:6px;">
+          <button id="cfg-save-btn" type="button">Bütün Ayarları Yadda Saxla</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('cfg-loc-btn').onclick = async () => {
+      const pos = await getCoords();
+      if (pos.lat) {
+        document.getElementById('cfg-lat').value = pos.lat.toFixed(6);
+        document.getElementById('cfg-lng').value = pos.lng.toFixed(6);
+        alert('Cari koordinatlar uğurla təyin edildi.');
+      } else {
+        alert('Koordinatları əldə etmək mümkün olmadı. Cihazda GPS-in açıq olduğundan əmin olun.');
+      }
+    };
+    document.getElementById('cfg-save-btn').onclick = async () => {
+      const saveRes = await apiCall('adminSaveSettings', {
+        pin: state.adminPin,
+        settings: {
+          place: document.getElementById('cfg-place').value,
+          lat: parseFloat(document.getElementById('cfg-lat').value),
+          lng: parseFloat(document.getElementById('cfg-lng').value),
+          radius: parseInt(document.getElementById('cfg-rad').value, 10),
+          maxAcc: parseInt(document.getElementById('cfg-acc').value, 10),
+          minStay: parseInt(document.getElementById('cfg-min-s').value, 10),
+          maxHours: parseFloat(document.getElementById('cfg-max-h').value),
+          gps: document.getElementById('cfg-gps').checked,
+          gpsOut: document.getElementById('cfg-gps-out').checked,
+          oneDevice: document.getElementById('cfg-one-dev').checked
+        }
+      });
+      alert(saveRes.message || 'Ayarlar yadda saxlanıldı.');
+    };
+  }
+}
+
+window.promptAdjustSession = async function(sid, volName) {
+  const input = prompt(`${volName} üçün təsdiqlənmiş vaxtı dəqiqə ilə daxil edin (Məsələn, 3 saat üçün 180):`);
+  if (!input) return;
+  const mins = parseInt(input, 10);
+  if (isNaN(mins) || mins < 0) {
+    alert('Düzgün dəqiqə sayı daxil edin.');
+    return;
+  }
+  const res = await apiCall('adminAdjustSession', {
+    pin: state.adminPin,
+    sid: sid,
+    mins: mins
+  });
+  if (res.ok) {
+    alert('Vaxt uğurla yeniləndi.');
+    loadAdminTab('stat');
+  } else {
+    alert(res.message);
+  }
+};
+
+window.toggleVolActive = async function(vid, nextActive) {
+  const res = await apiCall('adminSetActive', { pin: state.adminPin, vid: vid, active: nextActive });
+  if (res.ok) {
+    loadAdminTab('vols');
+    initApp();
+  }
+};
+
+window.renameVol = async function(vid, currentName) {
+  const nextName = prompt('Yeni ad və soyadı daxil edin:', currentName);
+  if (!nextName || nextName.trim() === currentName) return;
+  const res = await apiCall('adminRenameVolunteer', { pin: state.adminPin, vid: vid, name: nextName.trim() });
+  if (res.ok) {
+    loadAdminTab('vols');
+    initApp();
+  } else {
+    alert(res.message);
+  }
+};
+
+checkHash();
+initApp();
+</script>
+</body>
+</html>
