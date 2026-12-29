@@ -1,445 +1,521 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SDG Youth Community — 2026 İllik Hesabat</title>
-  <meta name="description" content="SDG Youth Community-nin 2026-cı il üzrə təsir hesabatı: 12 tədbir, 344 qeydiyyat, 311 unikal gənc, 39 bölgə və 12 universitet.">
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%230077b6' stroke-width='12' stroke-dasharray='8.1 0.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffffff'/%3E%3C/svg%3E">
-
-  <!-- Open Graph / Social Share Previews -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SDG Youth Community">
-  <meta property="og:title" content="SDG Youth Community — 2026 İllik Hesabat">
-  <meta property="og:description" content="12 tədbir · 344 qeydiyyat · 311 unikal gənc · 39 bölgə. 2026-cı ilin nəticələrini interaktiv hesabatda kəşf edin.">
-  <meta property="og:url" content="https://naca10795-ops.github.io/sdg-impact-2026/">
-  <meta property="og:image" content="https://naca10795-ops.github.io/sdg-impact-2026/og-preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="az_AZ">
-  <meta property="og:locale:alternate" content="en_US">
-
-  <!-- Twitter / Telegram Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SDG Youth Community — 2026 İllik Hesabat">
-  <meta name="twitter:description" content="12 tədbir · 344 qeydiyyat · 311 unikal gənc · 39 bölgə.">
-  <meta name="twitter:image" content="https://naca10795-ops.github.io/sdg-impact-2026/og-preview.png">
+  <!-- Optional Google Font (Inter) with clean system-ui fallback for 100% offline/self-contained reliability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    /* === 1. Design Tokens & Color Restraint === */
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
     :root {
-      --bg: #f6f8fb;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.14);
-      --text: #0f172a;
-      --text-muted: #475569; /* WCAG AA contrast */
-      --text-subtle: #64748b;
-      --accent: #0077b6;
-      --accent-soft: #e0f2fe;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 8px 26px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-pill: 999px;
-      --sdg-gradient: linear-gradient(
-        90deg,
-        #E5243B 0% 5.88%, #DDA63A 5.88% 11.76%, #4C9F38 11.76% 17.64%,
-        #C5192D 17.64% 23.52%, #FF3A21 23.52% 29.40%, #26BDE2 29.40% 35.28%,
-        #FCC30B 35.28% 41.16%, #A21942 41.16% 47.04%, #FD6925 47.04% 52.92%,
-        #DD1367 52.92% 58.80%, #FD9D24 58.80% 64.68%, #BF8B2E 64.68% 70.56%,
-        #3F7E44 70.56% 76.44%, #0A97D9 76.44% 82.32%, #56C02B 82.32% 88.20%,
-        #00689D 88.20% 94.08%, #19486A 94.08% 100%
-      );
+      --forest: #1B4332;
+      --forest-light: #2D6A4F;
+      --forest-muted: rgba(27, 67, 50, 0.74);
+      --forest-soft: rgba(27, 67, 50, 0.10);
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 12px 32px -12px rgba(27, 67, 50, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 9999px;
+      --sdg-gradient: linear-gradient(90deg,
+        #E5243B 0%, #DDA63A 6%, #4C9F38 12%, #C5192D 18%, #FF3A21 24%,
+        #26BDE2 30%, #FCC30B 36%, #A21942 42%, #FD6925 48%, #DD1367 54%,
+        #FD9D24 60%, #BF8B2E 66%, #3F7E44 72%, #0A97D9 78%, #56C02B 84%,
+        #00689D 92%, #19486A 100%);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(900px 420px at 8% -5%, rgba(38, 189, 226, 0.08), transparent 60%),
-        radial-gradient(800px 380px at 95% 2%, rgba(63, 126, 68, 0.07), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--forest);
+      background-color: #eff6ef;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(76, 159, 56, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 86% 16%, rgba(38, 189, 226, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 42%, rgba(86, 192, 43, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 15% 78%, rgba(10, 151, 217, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 85% 84%, rgba(63, 126, 68, 0.18) 0%, transparent 46%),
+        linear-gradient(168deg, #e5f3ea 0%, #f5f9f3 48%, #ffffff 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    body.modal-open { overflow: hidden; touch-action: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input { font-family: inherit; }
+    svg { display: block; }
 
-    /* Tabular numerals for counters & charts */
-    .kpi-value, .proj-num, .proj-pct, .split-pct, .donut-center-num, .badge-num, [data-count] {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Top Reading Progress Bar */
-    .progress-track {
+    /* Subtle blurred green globe motif in background */
+    .globe-backdrop {
       position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: rgba(15, 23, 42, 0.06);
-      z-index: 120;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
     }
-    .progress-fill {
+    .globe-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: 0.42;
+    }
+    .globe-orb--main {
+      width: min(76vw, 560px);
+      height: min(76vw, 560px);
+      top: 12vh;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 38% 36%, rgba(86, 192, 43, 0.45), rgba(63, 126, 68, 0.28) 55%, rgba(38, 189, 226, 0.12) 100%);
+    }
+    .globe-orb--left {
+      width: 300px;
+      height: 300px;
+      top: -80px;
+      left: -80px;
+      background: rgba(76, 159, 56, 0.32);
+    }
+    .globe-orb--right {
+      width: 320px;
+      height: 320px;
+      bottom: 8%;
+      right: -100px;
+      background: rgba(38, 189, 226, 0.26);
+    }
+
+    /* ==========================================================================
+       2. TOP READING PROGRESS BAR & 17-COLOR SDG STRIPES
+       ========================================================================== */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(27, 67, 50, 0.08);
+      z-index: 1000;
+    }
+    .reading-progress-bar {
       height: 100%;
       width: 0%;
       background: var(--sdg-gradient);
       transition: width 0.08s linear;
     }
 
+    .sdg-stripe {
+      width: 100%;
+      height: 6px;
+      display: flex;
+    }
+    .sdg-stripe span { flex: 1; }
+
+    /* ==========================================================================
+       3. GLASSMORPHISM SURFACES & LAYOUT CONTAINERS
+       ========================================================================== */
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 1rem;
+      padding: 0 16px;
     }
 
-    /* === 2. Sticky Header === */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 20px -8px rgba(27, 67, 50, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       4. STICKY HEADER & QUICK-JUMP NAV
+       ========================================================================== */
     .site-header {
       position: sticky;
       top: 4px;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      z-index: 500;
+      padding: 10px 0 6px;
     }
-    .header-inner {
+
+    .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.65rem 0;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--text);
+      gap: 10px;
       min-width: 0;
     }
+    .brand-wheel {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      transition: transform 0.6s ease;
+    }
+    .brand:hover .brand-wheel { transform: rotate(45deg); }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
     .brand-title {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 900;
       letter-spacing: -0.01em;
+      color: #0A97D9;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
+    .brand-title span { color: #DDA63A; }
     .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-subtle);
-      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #3F7E44;
     }
+
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 6px;
       flex-shrink: 0;
     }
+
+    .badge-2026 {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 67, 50, 0.09);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .badge-2026::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4C9F38;
+    }
+
     .lang-toggle {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.06);
+      align-items: center;
+      padding: 3px;
       border-radius: var(--radius-pill);
-      padding: 2px;
-      border: 1px solid var(--border);
+      background: rgba(27, 67, 50, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.75);
     }
     .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
       font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.3rem 0.6rem;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-    .lang-btn.active {
-      background: var(--surface-solid);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
-    }
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.38rem 0.7rem;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .icon-btn:hover { border-color: var(--border-strong); background: #f8fafc; }
-
-    /* Quick-Jump Pills */
-    .jump-nav {
-      display: flex;
-      gap: 0.4rem;
-      overflow-x: auto;
-      padding: 0 0 0.6rem;
-      scrollbar-width: none;
-    }
-    .jump-nav::-webkit-scrollbar { display: none; }
-    .jump-pill {
-      white-space: nowrap;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.04);
-      border: 1px solid transparent;
-      padding: 0.3rem 0.75rem;
-      border-radius: var(--radius-pill);
-      text-decoration: none;
+      font-weight: 800;
+      color: var(--forest-muted);
       transition: all 0.2s ease;
     }
-    .jump-pill:hover {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: rgba(0, 119, 182, 0.18);
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--forest);
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.12);
     }
 
-    /* === 3. Cards & Scroll Choreography === */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .section { margin: 2.25rem 0; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.2rem, 2.4vw, 1.5rem);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-    }
-    .section-desc {
-      margin: 0.2rem 0 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal, .reveal.is-visible { opacity: 1 !important; transform: none !important; transition: none !important; }
-      html { scroll-behavior: auto !important; }
-    }
-
-    /* === 4. Hero === */
-    .hero {
-      padding: 2.75rem 0 1.5rem;
-      text-align: center;
-    }
-    .hero-badge {
+    .btn-print-header {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--forest);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-print-header:hover { background: var(--forest-light); }
+    .btn-print-header:active { transform: scale(0.97); }
+
+    /* Quick-jump horizontally scrollable pills */
+    .quick-nav-wrap {
+      margin-top: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quick-nav-wrap::-webkit-scrollbar { display: none; }
+    .quick-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 2px 4px;
+    }
+    .quick-pill {
+      padding: 7px 14px;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(0, 119, 182, 0.16);
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-pill);
-      margin-bottom: 1rem;
+      color: var(--forest);
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
-    .hero h1 {
-      margin: 0 auto 0.75rem;
-      max-width: 720px;
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      font-weight: 800;
+    .quick-pill:hover, .quick-pill.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
     }
-    .hero p {
-      margin: 0 auto 1.5rem;
-      max-width: 600px;
-      font-size: clamp(0.96rem, 2vw, 1.08rem);
-      color: var(--text-muted);
-    }
-    .hero-ctas {
+
+    /* ==========================================================================
+       5. MAIN SECTIONS & TYPOGRAPHY
+       ========================================================================== */
+    main {
+      padding: 18px 0 48px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
+      flex-direction: column;
+      gap: 28px;
     }
-    .btn {
+
+    section {
+      scroll-margin-top: 122px;
+    }
+
+    .section-card {
+      padding: 22px 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--forest-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       6. HERO & KPI METRICS
+       ========================================================================== */
+    .hero-card {
+      padding: 32px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-search-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.68rem 1.25rem;
+      gap: 12px;
+      max-width: 100%;
+      padding: 14px 24px;
+      margin: 0 auto 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
-      font-weight: 650;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 14px 32px -12px rgba(27, 67, 50, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.95);
     }
-    .btn:active { transform: scale(0.98); }
+    .hero-search-pill svg {
+      width: 24px;
+      height: 24px;
+      color: var(--forest-light);
+      flex-shrink: 0;
+    }
+    .hero-search-pill h1 {
+      font-size: clamp(1.35rem, 4.5vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+    .hero-desc {
+      max-width: 580px;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
+      color: var(--forest-muted);
+      font-weight: 500;
+    }
     .btn-primary {
-      background: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--forest);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px -8px rgba(27, 67, 50, 0.35);
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-primary:hover { background: #1e293b; transform: translateY(-1px); }
+    .btn-primary:hover {
+      background: var(--forest-light);
+      transform: translateY(-1px);
+    }
     .btn-secondary {
-      background: var(--surface-solid);
-      color: var(--text);
-      border-color: var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--forest);
+      border: 1.5px solid rgba(27, 67, 50, 0.18);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.2s ease;
     }
-    .btn-secondary:hover { background: #f8fafc; transform: translateY(-1px); }
+    .btn-secondary:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
 
-    /* === 5. KPI Grid === */
+    /* 6 KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-top: 1.5rem;
-    }
-    @media (min-width: 680px) {
-      .kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    }
-    @media (min-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(6, 1fr); }
+      gap: 12px;
+      margin-top: 16px;
     }
     .kpi-card {
-      padding: 1.15rem 0.9rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease;
     }
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--kpi-color, var(--accent));
-    }
-    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .kpi-value {
-      font-size: clamp(1.65rem, 3vw, 2.05rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: var(--text);
-    }
-    .kpi-label {
-      margin-top: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* === 6. Coordinator Note === */
-    .coord-note {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 1.25rem;
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-top {
+      display: flex;
       align-items: center;
-      padding: 1.4rem 1.5rem;
+      justify-content: space-between;
     }
-    .coord-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #e0f2fe, #dcfce7);
-      border: 2px solid #ffffff;
-      box-shadow: var(--shadow-sm);
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-weight: 800;
-      color: var(--accent);
-      font-size: 1.1rem;
     }
-    .coord-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .coord-note h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
-    .coord-note p { margin: 0 0 0.45rem; font-size: 0.92rem; color: var(--text-muted); }
-    .coord-sign { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
-    @media (max-width: 560px) {
-      .coord-note { grid-template-columns: 1fr; }
+    .kpi-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .kpi-val {
+      font-size: clamp(1.85rem, 5vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--forest);
+    }
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--forest-muted);
+      margin-top: 4px;
     }
 
-    /* === 7. Projects & Charts === */
-    .view-toggle {
+    /* ==========================================================================
+       7. PROJECTS: DONUT + BARS + DEEP-DIVE TRIGGER
+       ========================================================================== */
+    .segmented-control {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.06);
+      padding: 4px;
       border-radius: var(--radius-pill);
-      padding: 3px;
-      border: 1px solid var(--border);
+      background: rgba(27, 67, 50, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      align-self: flex-start;
     }
-    .toggle-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 650;
-      padding: 0.35rem 0.8rem;
+    .seg-btn {
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
-      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest-muted);
+      transition: all 0.2s ease;
     }
-    .toggle-btn.active {
-      background: var(--surface-solid);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--forest);
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.12);
     }
-    .projects-panel { padding: 1.35rem; }
-    .projects-layout {
+
+    .donut-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 22px;
       align-items: center;
     }
-    @media (min-width: 780px) {
-      .projects-layout { grid-template-columns: 280px 1fr; }
+    .donut-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .donut-wrap {
       position: relative;
-      width: 240px;
-      height: 240px;
-      margin: 0 auto;
+      width: 230px;
+      height: 230px;
     }
-    .donut-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .donut-slice {
-      fill: none;
-      stroke-width: 26;
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .donut-seg {
       cursor: pointer;
-      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+      transition: stroke-width 0.22s ease, opacity 0.22s ease;
     }
-    .donut-slice:hover, .donut-slice.is-active { stroke-width: 31; }
-    .donut-slice.is-dim { opacity: 0.3; }
     .donut-center {
       position: absolute;
       inset: 0;
@@ -447,1279 +523,2346 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      padding: 24px;
       pointer-events: none;
+    }
+    .donut-center-val {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--forest);
+    }
+    .donut-center-lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--forest-muted);
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+    .donut-center-pct {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--forest-light);
+      margin-top: 3px;
+    }
+    .donut-hint {
+      font-size: 0.76rem;
+      color: var(--forest-muted);
+      margin-top: 10px;
       text-align: center;
     }
-    .donut-center-num { font-size: 2.1rem; font-weight: 800; line-height: 1; }
-    .donut-center-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
 
-    .proj-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .proj-item {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
-      cursor: pointer;
+    .project-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .proj-card {
       text-align: left;
-      width: 100%;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .proj-item:hover, .proj-item.is-active {
-      border-color: var(--proj-color, var(--accent));
-      box-shadow: var(--shadow-sm);
-      transform: translateY(-1px);
+    .proj-card:hover {
+      background: rgba(255, 255, 255, 0.96);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(27, 67, 50, 0.16);
     }
-    .proj-item.is-dim { opacity: 0.38; }
-    .proj-top {
+    .proj-card.dimmed { opacity: 0.42; }
+    .proj-card.highlighted {
+      background: #ffffff;
+      box-shadow: 0 12px 26px -10px rgba(27, 67, 50, 0.22);
+    }
+    .proj-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.45rem;
+      gap: 8px;
+    }
+    .proj-count-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .proj-count {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--forest);
+      line-height: 1;
+    }
+    .proj-pct {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 67, 50, 0.08);
+      color: var(--forest);
     }
     .proj-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1.3;
+    }
+    .proj-meta {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--text);
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
     }
-    .dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--proj-color, var(--accent));
-      flex-shrink: 0;
+    .sdg-mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
     }
-    .proj-meta { font-size: 0.84rem; color: var(--text-muted); white-space: nowrap; }
-    .bar-track {
-      height: 8px;
-      background: rgba(15, 23, 42, 0.06);
+    .sdg-mini-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
+    }
+    .proj-more {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--forest-light);
+      white-space: nowrap;
+    }
+
+    /* Horizontal Bars View */
+    .bars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 67, 50, 0.09);
       overflow: hidden;
+      margin-top: 6px;
     }
     .bar-fill {
       height: 100%;
       width: 0%;
       border-radius: var(--radius-pill);
-      background: var(--proj-color, var(--accent));
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .sdg-chips-mini {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.5rem;
-    }
-    .sdg-mini {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #fff;
-      padding: 0.14rem 0.45rem;
-      border-radius: 6px;
-    }
-    .hidden { display: none !important; }
 
-    /* === 8. SDG Alignment Matrix === */
-    .sdg-grid {
+    /* ==========================================================================
+       8. SDG ALIGNMENT MATRIX
+       ========================================================================== */
+    .sdg-tiles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.7rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
     }
     .sdg-tile {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 0.9rem;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.18s, box-shadow 0.2s, border-color 0.2s;
       position: relative;
-      overflow: hidden;
-    }
-    .sdg-tile::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      width: 5px;
-      background: var(--sdg-color);
-    }
-    .sdg-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .sdg-tile.active {
-      border-color: var(--sdg-color);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--sdg-color) 24%, transparent);
-    }
-    .sdg-num {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--sdg-color);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .sdg-name { font-size: 0.88rem; font-weight: 700; margin-top: 0.2rem; color: var(--text); }
-    .sdg-count { font-size: 0.75rem; color: var(--text-subtle); margin-top: 0.25rem; }
-
-    /* === 9. Regions & Universities === */
-    .panel-pad { padding: 1.35rem; }
-    .split-bar {
+      text-align: left;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      color: #ffffff;
       display: flex;
-      height: 12px;
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      background: rgba(15, 23, 42, 0.06);
-      margin: 0.75rem 0 0.5rem;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 104px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.24);
     }
-    .split-baku { width: 58%; background: #0077b6; }
-    .split-regions { width: 42%; background: #3F7E44; }
-    .split-legend {
+    .sdg-tile:hover { transform: translateY(-2px); }
+    .sdg-tile.inactive { opacity: 0.52; }
+    .sdg-tile.active {
+      outline: 3px solid var(--forest);
+      outline-offset: 2px;
+      transform: translateY(-2px);
+    }
+    .sdg-tile-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.95;
+    }
+    .sdg-tile-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 8px;
+    }
+    .sdg-reset-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 67, 50, 0.10);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest);
+      align-self: flex-start;
+      transition: background 0.2s ease;
+    }
+    .sdg-reset-btn:hover { background: rgba(27, 67, 50, 0.18); }
+
+    .sdg-detail-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.80);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+    }
+    .sdg-detail-head {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .sdg-detail-badge {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .sdg-detail-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+    .sdg-detail-desc {
+      font-size: 0.88rem;
+      color: var(--forest-muted);
+      margin-bottom: 12px;
+    }
+    .sdg-aligned-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sdg-aligned-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 67, 50, 0.08);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest);
+      transition: background 0.2s ease;
+    }
+    .sdg-aligned-chip:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       9. REGIONAL REACH (SVG MAP + SPLIT BAR + 39 CHIPS)
+       ========================================================================== */
+    .regions-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .map-frame {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+    }
+    .az-map-svg {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+    }
+    .map-zone {
+      fill: rgba(76, 159, 56, 0.28);
+      stroke: #ffffff;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 0.2s ease, transform 0.2s ease;
+    }
+    .map-zone:hover {
+      fill: rgba(10, 151, 217, 0.55);
+    }
+    .map-zone.active {
+      fill: #1B4332;
+    }
+    .map-zone-label {
+      font-size: 9px;
+      font-weight: 800;
+      fill: #1B4332;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+    .map-zone.active + .map-zone-label { fill: #ffffff; }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .zone-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 67, 50, 0.08);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--forest);
+      transition: all 0.2s ease;
+    }
+    .zone-pill.active, .zone-pill:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Baku vs Regions Split Bar */
+    .split-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      margin-bottom: 14px;
+    }
+    .split-labels {
+      display: flex;
       justify-content: space-between;
-      gap: 0.5rem;
       font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .split-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      display: flex;
+      background: rgba(27, 67, 50, 0.08);
+    }
+    .split-baku {
+      width: 46%;
+      background: linear-gradient(90deg, #0A97D9, #26BDE2);
+    }
+    .split-regions {
+      width: 54%;
+      background: linear-gradient(90deg, #4C9F38, #56C02B);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .search-input-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--forest-muted);
+      pointer-events: none;
     }
     .search-input {
       width: 100%;
-      max-width: 360px;
-      padding: 0.6rem 0.9rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      font-size: 0.88rem;
-      color: var(--text);
+      padding: 10px 16px 10px 40px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--forest);
       outline: none;
-      margin-bottom: 1rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
     .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.14);
-    }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .chip {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.36rem 0.75rem;
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text);
-      transition: all 0.18s ease;
-    }
-    .chip-btn { cursor: pointer; }
-    .chip-btn:hover, .chip-btn.active {
-      background: var(--accent-soft);
-      border-color: rgba(0, 119, 182, 0.3);
-      color: var(--accent);
-    }
-    .chip-extra {
-      background: rgba(63, 126, 68, 0.1);
-      border-color: rgba(63, 126, 68, 0.24);
-      color: #2b5d30;
-    }
-    .uni-detail {
-      margin-top: 0.85rem;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-md);
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--text);
+      box-shadow: 0 0 0 2.5px rgba(76, 159, 56, 0.45);
     }
 
-    /* === 10. Partners Logo Strip === */
-    .partners-strip {
+    .regions-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest-muted);
+    }
+
+    .chips-cloud {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 1.15rem 2.2rem;
-      padding: 1.25rem 1.5rem;
+      gap: 7px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 2px;
     }
-    .partner-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.9rem;
+    .region-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(27, 67, 50, 0.12);
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text);
-      filter: grayscale(100%);
-      opacity: 0.62;
-      text-decoration: none;
-      transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
-    }
-    .partner-item:hover, .partner-item:focus-visible {
-      filter: grayscale(0%);
-      opacity: 1;
-      transform: translateY(-1px);
-    }
-    .partner-dot {
-      width: 9px; height: 9px;
-      border-radius: 3px;
-      background: var(--p-color, var(--accent));
+      color: var(--forest);
     }
 
-    /* === 11. Timeline === */
-    .filter-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 650;
-      padding: 0.34rem 0.78rem;
+    /* ==========================================================================
+       10. 2026 EVENT TIMELINE
+       ========================================================================== */
+    .quarter-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .quarter-btn {
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
-      cursor: pointer;
+      background: rgba(27, 67, 50, 0.09);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--forest);
+      transition: all 0.2s ease;
     }
-    .filter-btn.active {
-      background: var(--text);
+    .quarter-btn.active, .quarter-btn:hover {
+      background: var(--forest);
       color: #ffffff;
-      border-color: var(--text);
     }
-    .timeline {
+
+    .timeline-list {
       position: relative;
-      padding-left: 1.5rem;
+      padding-left: 26px;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 14px;
     }
-    .timeline::before {
-      content: "";
+    .timeline-list::before {
+      content: '';
       position: absolute;
-      left: 5px; top: 6px; bottom: 6px;
-      width: 2px;
-      background: rgba(15, 23, 42, 0.1);
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: linear-gradient(180deg, #0A97D9, #4C9F38, #FD6925, #3F7E44);
+      border-radius: 4px;
     }
-    .tl-item {
+    .timeline-item {
       position: relative;
-      padding: 0.85rem 1rem;
+      padding: 15px 16px;
       border-radius: var(--radius-md);
-      background: #ffffff;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.94);
     }
-    .tl-item::before {
-      content: "";
+    .timeline-dot {
       position: absolute;
-      left: -1.45rem; top: 1.15rem;
-      width: 10px; height: 10px;
+      left: -23px;
+      top: 20px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--tl-color, var(--accent));
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
-    .tl-date { font-size: 0.74rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
-    .tl-title { font-size: 0.94rem; font-weight: 700; margin: 0.15rem 0; }
-    .tl-desc { font-size: 0.84rem; color: var(--text-muted); margin: 0; }
-
-    /* === 12. Moments Carousel (WebP Photo Cards) === */
-    .moments-strip {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(250px, 1fr);
-      gap: 0.9rem;
-      overflow-x: auto;
-      padding-bottom: 0.5rem;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
-    }
-    .moment-card {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 16px;
-      overflow: hidden;
-      scroll-snap-align: start;
-      background: var(--m-bg, linear-gradient(135deg, #0f172a, #0077b6));
-      box-shadow: var(--shadow-sm);
-    }
-    .moment-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(0.95) contrast(1.03);
-      transition: transform 0.4s ease;
-    }
-    .moment-card:hover img { transform: scale(1.03); }
-    .moment-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.22) 52%, transparent 100%);
-      pointer-events: none;
-    }
-    .moment-caption {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      z-index: 2;
-      padding: 0.9rem 1rem;
-      color: #ffffff;
-    }
-    .moment-caption strong { display: block; font-size: 0.92rem; }
-    .moment-caption span { font-size: 0.78rem; opacity: 0.9; }
-
-    /* === 13. CTA & Methodology === */
-    .cta-box {
-      padding: 2rem 1.5rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-box::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--sdg-gradient);
-    }
-    .cta-box h2 { margin: 0 0 0.5rem; font-size: clamp(1.3rem, 3vw, 1.7rem); }
-    .cta-box p { margin: 0 auto 1.35rem; max-width: 560px; color: var(--text-muted); font-size: 0.94rem; }
-
-    .methodology {
-      margin: 1.5rem 0 2rem;
-      padding: 0.2rem 1.15rem;
-    }
-    .methodology summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 0.85rem 0;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text);
-    }
-    .methodology summary::-webkit-details-marker { display: none; }
-    .methodology summary::after { content: "+"; font-size: 1.2rem; color: var(--accent); }
-    .methodology[open] summary::after { content: "−"; }
-    .methodology ul {
-      margin: 0 0 0.95rem;
-      padding-left: 1.2rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* === 14. Footer === */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.72);
-      padding: 1.5rem 0 0;
-    }
-    .footer-inner {
+    .timeline-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      padding-bottom: 1.35rem;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      gap: 8px;
+      margin-bottom: 6px;
     }
-    .footer-stripe { height: 6px; width: 100%; background: var(--sdg-gradient); }
+    .timeline-date {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--forest-light);
+    }
+    .timeline-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      color: #ffffff;
+    }
+    .timeline-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .timeline-desc {
+      font-size: 0.84rem;
+      color: var(--forest-muted);
+    }
 
-    /* === 15. Modal & Toast === */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: none;
+    /* ==========================================================================
+       11. PARTICIPATING UNIVERSITIES
+       ========================================================================== */
+    .uni-banner {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .uni-banner-badge {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--forest);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .uni-banner-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .uni-pill {
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 900;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .uni-pill:hover { transform: translateY(-2px); }
+    .uni-pill.selected {
+      background: #ffffff;
+      border-width: 2px;
+    }
+    .uni-extra-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .uni-extra-pill {
+      padding: 11px 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--forest);
+      border: 1.5px solid rgba(76, 159, 56, 0.35);
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4C9F38;
+      box-shadow: 0 0 0 4px rgba(76, 159, 56, 0.22);
+    }
+
+    /* ==========================================================================
+       12. PARTICIPANT VOICES & PHOTO STRIP CAROUSEL
+       ========================================================================== */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .carousel-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(27, 67, 50, 0.14);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      color: var(--forest);
+      font-weight: 900;
+      transition: all 0.2s ease;
     }
-    .modal.active { display: flex; }
+    .carousel-btn:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .moment-card {
+      flex: 0 0 270px;
+      scroll-snap-align: start;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+    }
+    .moment-visual {
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 16px;
+    }
+    .moment-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+    .moment-body {
+      padding: 14px;
+      flex: 1;
+    }
+    .moment-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .moment-caption {
+      font-size: 0.8rem;
+      color: var(--forest-muted);
+    }
+
+    .quote-card {
+      flex: 0 0 285px;
+      scroll-snap-align: start;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .quote-mark {
+      font-size: 2rem;
+      line-height: 0.8;
+      font-weight: 900;
+      color: #4C9F38;
+    }
+    .quote-text {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.5;
+    }
+    .quote-author {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+    .quote-role {
+      font-size: 0.74rem;
+      color: var(--forest-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       13. 2027 CTA CARD & FOOTER
+       ========================================================================== */
+    .cta-card {
+      padding: 28px 20px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(231, 246, 236, 0.78));
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 18px;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(27, 67, 50, 0.14);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest);
+      transition: all 0.2s ease;
+    }
+    .social-btn:hover {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .site-footer {
+      padding: 0 0 24px;
+    }
+    .footer-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: center;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       14. MODALS & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 38, 28, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .modal-dialog {
       width: 100%;
       max-width: 520px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 1.4rem;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-      position: relative;
       max-height: 88vh;
       overflow-y: auto;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 24px 56px -16px rgba(15, 38, 28, 0.32);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.22s ease;
+      position: relative;
+    }
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
     }
     .modal-close {
       position: absolute;
-      top: 0.9rem; right: 0.9rem;
-      width: 32px; height: 32px;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 1.1rem;
-      cursor: pointer;
+      background: rgba(27, 67, 50, 0.09);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--forest);
     }
-    .modal-close:hover { background: #e2e8f0; }
+    .modal-close:hover { background: rgba(27, 67, 50, 0.18); }
+
+    .modal-outcomes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .modal-outcomes li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .modal-outcomes li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4C9F38;
+      font-weight: 900;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(27, 67, 50, 0.18);
+      background: #ffffff;
+      font-size: 0.88rem;
+      color: var(--forest);
+      outline: none;
+    }
+    .form-control:focus { border-color: #4C9F38; }
 
     .toast {
       position: fixed;
-      bottom: 1.25rem;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.6rem 1.1rem;
-      border-radius: var(--radius-pill);
+      transform: translate(-50%, 16px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s, transform 0.25s;
-      z-index: 300;
+      z-index: 1100;
+      background: var(--forest);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(15, 38, 28, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
 
-    /* === 16. Print / PDF Styles === */
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       15. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+      .badge-2026 { display: inline-flex; }
+      .section-card { padding: 28px; }
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .project-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .sdg-tiles-grid { grid-template-columns: repeat(5, 1fr); }
+      .uni-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-card { flex-direction: row; text-align: left; }
+    }
+
+    @media (min-width: 860px) {
+      .donut-layout { grid-template-columns: 270px 1fr; }
+      .regions-layout { grid-template-columns: 1.05fr 1fr; }
+      .uni-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ==========================================================================
+       16. EXECUTIVE PRINT / SAVE AS PDF STYLESHEET
+       ========================================================================== */
     @media print {
-      .progress-track, .site-header, .jump-nav, .hero-ctas, .view-toggle,
-      .filter-row, .search-input, .cta-box .hero-ctas, .site-footer .icon-btn, .toast {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #1B4332 !important;
+      }
+      .reading-progress-track,
+      .globe-backdrop,
+      .quick-nav-wrap,
+      .lang-toggle,
+      .btn-print-header,
+      .segmented-control,
+      .search-input-wrap,
+      .quarter-filters,
+      .carousel-controls,
+      .modal-backdrop,
+      .toast,
+      .cta-actions,
+      .footer-actions,
+      .sdg-reset-btn,
+      .donut-hint {
         display: none !important;
       }
-      body { background: #fff !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .site-header {
+        position: static !important;
+        padding: 8px 0 !important;
+      }
+      .glass-card, .glass-pill, .proj-card, .timeline-item, .sdg-detail-box, .map-frame, .split-box, .moment-card, .quote-card {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: 1px solid #d5e2d8 !important;
+      }
+      section, .kpi-card, .proj-card, .timeline-item, .moment-card, .quote-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .chips-cloud {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .carousel-track {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        overflow: visible !important;
+      }
+      .sdg-stripe {
+        height: 8px !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-fill" id="progressFill"></div>
+  <!-- 1. Fixed 4px 17-Color UN SDG Reading Progress Bar -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div id="reading-progress-bar" class="reading-progress-bar"></div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Subtle Blurred Green Globe Motif Background -->
+  <div class="globe-backdrop" aria-hidden="true">
+    <div class="globe-orb globe-orb--main"></div>
+    <div class="globe-orb globe-orb--left"></div>
+    <div class="globe-orb globe-orb--right"></div>
+  </div>
+
+  <!-- Top 17-Color UN SDG Stripe -->
+  <div class="sdg-stripe" aria-hidden="true">
+    <span style="background:#E5243B"></span><span style="background:#DDA63A"></span><span style="background:#4C9F38"></span>
+    <span style="background:#C5192D"></span><span style="background:#FF3A21"></span><span style="background:#26BDE2"></span>
+    <span style="background:#FCC30B"></span><span style="background:#A21942"></span><span style="background:#FD6925"></span>
+    <span style="background:#DD1367"></span><span style="background:#FD9D24"></span><span style="background:#BF8B2E"></span>
+    <span style="background:#3F7E44"></span><span style="background:#0A97D9"></span><span style="background:#56C02B"></span>
+    <span style="background:#00689D"></span><span style="background:#19486A"></span>
+  </div>
+
+  <!-- Sticky Frosted-Glass Header & Quick-Jump Navigation -->
   <header class="site-header">
     <div class="container">
-      <div class="header-inner">
-        <a href="#top" class="brand" aria-label="SDG Youth Community">
-          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#E5243B" stroke-width="11" stroke-dasharray="7.6 0.6" stroke-dashoffset="0"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#4C9F38" stroke-width="11" stroke-dasharray="7.6 130.6" stroke-dashoffset="-16.4"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#26BDE2" stroke-width="11" stroke-dasharray="7.6 130.6" stroke-dashoffset="-41"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#FCC30B" stroke-width="11" stroke-dasharray="7.6 130.6" stroke-dashoffset="-57.4"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#DD1367" stroke-width="11" stroke-dasharray="7.6 130.6" stroke-dashoffset="-82"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#3F7E44" stroke-width="11" stroke-dasharray="7.6 130.6" stroke-dashoffset="-106.6"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#00689D" stroke-width="11" stroke-dasharray="7.6 130.6" stroke-dashoffset="-123"/>
-            <circle cx="32" cy="32" r="12" fill="#ffffff"/>
-          </svg>
-          <div>
-            <span class="brand-title">SDG Youth Community</span>
-            <span class="brand-sub" data-i18n="brandSub">2026 İllik Hesabat</span>
+      <div class="header-bar glass-pill">
+        <a href="#" class="brand">
+          <svg id="sdg-wheel-svg" class="brand-wheel" viewBox="0 0 100 100" role="img" aria-label="SDG Youth Community Logo"></svg>
+          <div class="brand-text">
+            <span class="brand-title">SDG <span>YOUTH</span></span>
+            <span class="brand-sub">COMMUNITY</span>
           </div>
         </a>
 
         <div class="header-actions">
-          <div class="lang-toggle" role="group" aria-label="Language switch">
-            <button type="button" class="lang-btn active" data-lang="az">AZ</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <span class="badge-2026" data-i18n="headerBadge">2026</span>
+
+          <!-- AZ | EN Language Toggle -->
+          <div class="lang-toggle" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="az" aria-pressed="true">AZ</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
           </div>
-          <button type="button" class="icon-btn" id="printBtn" aria-label="Print or save PDF">
-            <span aria-hidden="true">⎙</span>
-            <span data-i18n="pdfBtn">PDF</span>
+
+          <!-- PDF / Print Button -->
+          <button type="button" id="btn-print-top" class="btn-print-header">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>
+            </svg>
+            <span data-i18n="btnPdf">PDF / Çap</span>
           </button>
         </div>
       </div>
 
-      <nav class="jump-nav" aria-label="Section navigation">
-        <a class="jump-pill" href="#projects" data-i18n="navProjects">Layihələr</a>
-        <a class="jump-pill" href="#sdgs" data-i18n="navSdgs">DİM-lər</a>
-        <a class="jump-pill" href="#regions" data-i18n="navRegions">39 Bölgə</a>
-        <a class="jump-pill" href="#universities" data-i18n="navUnis">Universitetlər</a>
-        <a class="jump-pill" href="#timeline" data-i18n="navTimeline">Xronologiya</a>
-        <a class="jump-pill" href="#moments" data-i18n="navMoments">Anlar</a>
-        <a class="jump-pill" href="#join" data-i18n="navJoin">2027</a>
+      <!-- Horizontally Scrollable Quick-Jump Anchor Pills -->
+      <nav class="quick-nav-wrap" aria-label="Quick navigation">
+        <div class="quick-nav">
+          <a href="#metrics" class="quick-pill glass-pill" data-i18n="navMetrics">Göstəricilər</a>
+          <a href="#projects" class="quick-pill glass-pill" data-i18n="navProjects">Layihələr</a>
+          <a href="#sdg-matrix" class="quick-pill glass-pill" data-i18n="navSdg">DİM-lər</a>
+          <a href="#regions" class="quick-pill glass-pill" data-i18n="navRegions">Bölgələr</a>
+          <a href="#timeline" class="quick-pill glass-pill" data-i18n="navTimeline">Xronologiya</a>
+          <a href="#universities" class="quick-pill glass-pill" data-i18n="navUniversities">Universitetlər</a>
+          <a href="#voices" class="quick-pill glass-pill" data-i18n="navVoices">Rəylər</a>
+          <a href="#join-2027" class="quick-pill glass-pill" data-i18n="navJoin">Qoşul</a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <!-- Main Content -->
+  <main class="container">
 
-    <!-- Hero -->
-    <section class="hero reveal">
-      <div class="hero-badge" data-i18n="heroBadge">SDG Youth Community · 2026</div>
-      <h1 data-i18n="heroTitle">2026 İllik Hesabat</h1>
-      <p data-i18n="heroDesc">Gənclərin dayanıqlı inkişaf hədəfləri ətrafında birləşdiyi 12 tədbir, 39 bölgə və real təsir rəqəmləri — bir səhifədə.</p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-primary" data-i18n="ctaExplore">Nəticələri araşdır</a>
-        <button type="button" class="btn btn-secondary" id="shareBtnTop" data-i18n="shareBtn">Hesabatı paylaş</button>
+    <!-- 2. HERO & ANIMATED KPI METRICS -->
+    <section id="hero">
+      <div class="glass-card hero-card">
+        <div class="hero-search-pill">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <h1 data-i18n="heroTitle">2026 İllik Hesabat</h1>
+        </div>
+        <p class="hero-desc" data-i18n="heroSubtitle">
+          SDG Youth Community-nin 2026-cı il ərzində Azərbaycan gəncləri ilə həyata keçirdiyi dayanıqlı inkişaf təşəbbüsləri və əsas təsir göstəriciləri.
+        </p>
+        <a href="#metrics" class="btn-primary" data-i18n="heroCta">Göstəriciləri kəşf et ↓</a>
       </div>
 
-      <!-- KPI Cards -->
-      <div class="kpi-grid">
-        <div class="card kpi-card" style="--kpi-color:#0077b6;">
-          <div class="kpi-value" data-count="12">0</div>
-          <div class="kpi-label" data-i18n="kpiEvents">Tədbir</div>
-        </div>
-        <div class="card kpi-card" style="--kpi-color:#3F7E44;">
-          <div class="kpi-value" data-count="344">0</div>
-          <div class="kpi-label" data-i18n="kpiRegs">Qeydiyyat</div>
-        </div>
-        <div class="card kpi-card" style="--kpi-color:#DD1367;">
-          <div class="kpi-value" data-count="311">0</div>
-          <div class="kpi-label" data-i18n="kpiUnique">Unikal gənc</div>
-        </div>
-        <div class="card kpi-card" style="--kpi-color:#FD6925;">
-          <div class="kpi-value" data-count="39">0</div>
-          <div class="kpi-label" data-i18n="kpiRegions">Bölgə</div>
-        </div>
-        <div class="card kpi-card" style="--kpi-color:#26BDE2;">
-          <div class="kpi-value" data-count="19.6" data-decimals="1">0</div>
-          <div class="kpi-label" data-i18n="kpiAge">Orta yaş</div>
-        </div>
-        <div class="card kpi-card" style="--kpi-color:#19486A;">
-          <div class="kpi-value" data-count="12">0</div>
-          <div class="kpi-label" data-i18n="kpiUnis">Universitet</div>
-        </div>
+      <!-- 6 Animated Count-Up KPI Cards -->
+      <div id="metrics" class="kpi-grid" style="scroll-margin-top: 122px;">
+        <article class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-icon" style="background:rgba(10,151,217,0.14); color:#0A97D9;">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </span>
+            <span class="kpi-dot" style="background:#0A97D9"></span>
+          </div>
+          <div>
+            <div class="kpi-val metric-value" data-target="12" data-decimals="0">0</div>
+            <div class="kpi-label" data-i18n="kpiEvents">Tədbir</div>
+          </div>
+        </article>
+
+        <article class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-icon" style="background:rgba(253,105,37,0.14); color:#FD6925;">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </span>
+            <span class="kpi-dot" style="background:#FD6925"></span>
+          </div>
+          <div>
+            <div class="kpi-val metric-value" data-target="344" data-decimals="0">0</div>
+            <div class="kpi-label" data-i18n="kpiRegistrations">Qeydiyyat</div>
+          </div>
+        </article>
+
+        <article class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-icon" style="background:rgba(76,159,56,0.14); color:#4C9F38;">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <span class="kpi-dot" style="background:#4C9F38"></span>
+          </div>
+          <div>
+            <div class="kpi-val metric-value" data-target="311" data-decimals="0">0</div>
+            <div class="kpi-label" data-i18n="kpiUniqueYouth">Unikal Gənc</div>
+          </div>
+        </article>
+
+        <article class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-icon" style="background:rgba(229,36,59,0.14); color:#E5243B;">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <span class="kpi-dot" style="background:#E5243B"></span>
+          </div>
+          <div>
+            <div class="kpi-val metric-value" data-target="39" data-decimals="0">0</div>
+            <div class="kpi-label" data-i18n="kpiRegions">Bölgə</div>
+          </div>
+        </article>
+
+        <article class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-icon" style="background:rgba(221,166,58,0.18); color:#BF8B2E;">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <span class="kpi-dot" style="background:#FCC30B"></span>
+          </div>
+          <div>
+            <div class="kpi-val metric-value" data-target="19.6" data-decimals="1">0.0</div>
+            <div class="kpi-label" data-i18n="kpiAvgAge">Orta Yaş</div>
+          </div>
+        </article>
+
+        <article class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-icon" style="background:rgba(38,189,226,0.16); color:#00689D;">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </span>
+            <span class="kpi-dot" style="background:#26BDE2"></span>
+          </div>
+          <div>
+            <div class="kpi-val metric-value" data-target="12" data-decimals="0">0</div>
+            <div class="kpi-label" data-i18n="kpiUniversities">Universitet</div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Coordinator / Team Note -->
-    <section class="section reveal">
-      <div class="card coord-note">
-        <div class="coord-avatar" aria-hidden="true">
-          <img src="assets/team-photo.webp" alt="SDG Youth Community komandası" loading="lazy" onerror="this.remove();">
-          SDG
-        </div>
-        <div>
-          <h3 data-i18n="coordTitle">2026-ya baxış</h3>
-          <p data-i18n="coordText">Bu il ölkənin 39 bölgəsindən və 12 ali təhsil müəssisəsindən gəncləri bir araya gətirərək dayanıqlı inkişaf mövzularında müzakirələr, praktik workshoplar və konsultasiya sessiyaları təşkil etdik. Hər bir rəqəmin arxasında tələbə təşəbbüsü, könüllü əməyi və real tərəfdaşlıq dayanır. 2027-ci ildə daha çox regionda və yeni layihələrlə görüşmək ümidi ilə.</p>
-          <span class="coord-sign" data-i18n="coordSign">— SDG Youth Community Koordinasiya Komandası</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Projects & Donut/Bar Chart -->
-    <section id="projects" class="section reveal">
+    <!-- 3. INTERACTIVE PROJECT REGISTRATIONS + DEEP-DIVE MODALS -->
+    <section id="projects" class="glass-card section-card">
       <div class="section-head">
         <div>
-          <h2 class="section-title" data-i18n="projTitle">Layihələr üzrə qeydiyyatlar</h2>
-          <p class="section-desc" data-i18n="projDesc">Ümumi 344 qeydiyyat. Detallar üçün istənilən layihəyə klikləyin.</p>
+          <h2 class="section-title" data-i18n="projTitle">Layihələr üzrə qeydiyyat</h2>
+          <p class="section-sub" data-i18n="projSub">Ümumi 344 qeydiyyat • Ətraflı məlumat üçün istənilən layihəyə toxunun</p>
         </div>
-        <div class="view-toggle" role="group" aria-label="Chart view toggle">
-          <button type="button" class="toggle-btn active" data-view="donut" data-i18n="viewDonut">Halqa diaqram</button>
-          <button type="button" class="toggle-btn" data-view="bars" data-i18n="viewBars">Siyahı</button>
+
+        <div class="segmented-control" role="tablist" aria-label="Chart view toggle">
+          <button type="button" id="btn-view-donut" class="seg-btn active" role="tab" aria-selected="true" data-i18n="viewDonut">Diaqram</button>
+          <button type="button" id="btn-view-bars" class="seg-btn" role="tab" aria-selected="false" data-i18n="viewBars">Zolaqlar</button>
         </div>
       </div>
 
-      <div class="card projects-panel">
-        <div class="projects-layout" id="projectsLayout">
-          <div class="donut-wrap" id="donutContainer">
-            <svg viewBox="0 0 180 180" id="donutSvg" aria-label="Layihə qeydiyyatları halqa diaqramı"></svg>
+      <!-- Donut View -->
+      <div id="view-donut" class="donut-layout">
+        <div class="donut-box">
+          <div class="donut-wrap">
+            <svg id="donut-svg" class="donut-svg" viewBox="0 0 220 220" role="img" aria-label="Project Registrations Donut Chart">
+              <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(27,67,50,0.08)" stroke-width="26"></circle>
+            </svg>
             <div class="donut-center">
-              <div class="donut-center-num" id="donutCenterNum">344</div>
-              <div class="donut-center-lbl" id="donutCenterLbl" data-i18n="donutTotal">Cəmi qeydiyyat</div>
+              <span id="donut-center-val" class="donut-center-val">344</span>
+              <span id="donut-center-lbl" class="donut-center-lbl" data-i18n="totalReg">Cəmi qeydiyyat</span>
+              <span id="donut-center-pct" class="donut-center-pct">100%</span>
             </div>
           </div>
-          <div class="proj-list" id="projectList"></div>
+          <p class="donut-hint" data-i18n="donutHint">Ətraflı pəncərə üçün hissəyə və ya karta klikləyin</p>
         </div>
+
+        <div id="project-cards-container" class="project-cards-grid"></div>
       </div>
+
+      <!-- Bars View -->
+      <div id="view-bars" class="bars-list hidden"></div>
     </section>
 
-    <!-- SDG Alignment Matrix -->
-    <section id="sdgs" class="section reveal">
+    <!-- 4. SDG ALIGNMENT MATRIX -->
+    <section id="sdg-matrix" class="glass-card section-card">
       <div class="section-head">
         <div>
-          <h2 class="section-title" data-i18n="sdgTitle">DİM-lərə töhfə (SDG Matrix)</h2>
-          <p class="section-desc" data-i18n="sdgDesc">Uyğun layihələri yuxarıda filtrləmək üçün DİM kartına klikləyin.</p>
+          <h2 class="section-title" data-i18n="sdgTitle">DİM-lərə töhfə</h2>
+          <p class="section-sub" data-i18n="sdgSub">2026 layihələrinin BMT Dayanıqlı İnkişaf Məqsədləri ilə uyğunluğu</p>
         </div>
-        <button type="button" class="filter-btn hidden" id="clearSdgFilter" data-i18n="clearFilter">Filtri sıfırla</button>
+        <button type="button" id="btn-sdg-reset" class="sdg-reset-btn" data-i18n="btnAll">Hamısı</button>
       </div>
-      <div class="sdg-grid" id="sdgGrid"></div>
+
+      <div id="sdg-tiles-grid" class="sdg-tiles-grid"></div>
+      <div id="sdg-detail-box" class="sdg-detail-box"></div>
     </section>
 
-    <!-- 39 Regions Breakdown -->
-    <section id="regions" class="section reveal">
+    <!-- 5. INTERACTIVE REGIONAL REACH (39 BÖLGƏ) -->
+    <section id="regions" class="glass-card section-card">
       <div class="section-head">
         <div>
-          <h2 class="section-title" data-i18n="regTitle">Coğrafi əhatə — 39 bölgə</h2>
-          <p class="section-desc" data-i18n="regDesc">Bakı və regionlar üzrə iştirakçı paylanması və axtarış.</p>
+          <h2 class="section-title" data-i18n="regTitle">39 Bölgə üzrə əhatə</h2>
+          <p class="section-sub" data-i18n="regSub">Xəritədə zona seçin və ya axtarışla bölgələri filtrləyin</p>
         </div>
       </div>
-      <div class="card panel-pad">
-        <div class="split-bar" aria-label="Baku vs Regions split">
-          <div class="split-baku" title="Bakı (~58%)"></div>
-          <div class="split-regions" title="Regionlar (~42%)"></div>
-        </div>
-        <div class="split-legend">
-          <span><strong style="color:#0077b6;">●</strong> <span data-i18n="bakuLabel">Bakı və ətrafı</span> (<span class="split-pct">~58%</span>)</span>
-          <span><strong style="color:#3F7E44;">●</strong> <span data-i18n="regionsLabel">Digər 38 bölgə</span> (<span class="split-pct">~42%</span>)</span>
-        </div>
-        <input type="search" id="regionSearch" class="search-input" placeholder="Bölgə axtar (məs. Gəncə, Sumqayıt)..." aria-label="Bölgə axtar">
-        <div class="chip-wrap" id="regionChips"></div>
-      </div>
-    </section>
 
-    <!-- Participating Universities -->
-    <section id="universities" class="section reveal">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" data-i18n="uniTitle">İştirakçı universitetlər (12)</h2>
-          <p class="section-desc" data-i18n="uniDesc">Tam adını görmək üçün universitet qısaltmasına toxunun.</p>
-        </div>
-      </div>
-      <div class="card panel-pad">
-        <input type="search" id="uniSearch" class="search-input" placeholder="Universitet axtar..." aria-label="Universitet axtar">
-        <div class="chip-wrap" id="uniChips"></div>
-        <div class="uni-detail hidden" id="uniDetail" role="status" aria-live="polite"></div>
-      </div>
-    </section>
+      <div class="regions-layout">
+        <!-- Stylized Interactive SVG Map of Azerbaijan -->
+        <div class="map-frame">
+          <svg id="az-map-svg" class="az-map-svg" viewBox="0 0 460 280" role="img" aria-label="Azerbaijan Regional Zones Map">
+            <!-- Quba-Xaçmaz (North-East) -->
+            <path class="map-zone" data-zone="quba" d="M235,28 L295,22 L322,62 L278,86 L236,72 Z" />
+            <text class="map-zone-label" x="278" y="57">Quba-Xaçmaz</text>
 
-    <!-- Partners & Supporters Strip (Monochrome -> Color on Hover) -->
-    <section class="section reveal" aria-labelledby="partnersHeading">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" id="partnersHeading" data-i18n="partnersTitle">Tərəfdaşlar və dəstəkçilər</h2>
-          <p class="section-desc" data-i18n="partnersDesc">2026-cı il tədbirlərimizə ev sahibliyi edən və əməkdaşlıq quran qurumlar.</p>
-        </div>
-      </div>
-      <div class="card partners-strip">
-        <span class="partner-item" style="--p-color:#0077b6;"><span class="partner-dot"></span>ADA University</span>
-        <span class="partner-item" style="--p-color:#19486A;"><span class="partner-dot"></span>UNEC</span>
-        <span class="partner-item" style="--p-color:#0A97D9;"><span class="partner-dot"></span>BDU</span>
-        <span class="partner-item" style="--p-color:#3F7E44;"><span class="partner-dot"></span>UFAZ</span>
-        <span class="partner-item" style="--p-color:#FD6925;"><span class="partner-dot"></span>BHOS</span>
-        <span class="partner-item" style="--p-color:#DD1367;"><span class="partner-dot"></span>NomadYouth</span>
-      </div>
-    </section>
+            <!-- Şəki-Zaqatala (North-West) -->
+            <path class="map-zone" data-zone="sheki" d="M126,38 L228,32 L232,76 L172,96 L124,78 Z" />
+            <text class="map-zone-label" x="178" y="68">Şəki-Zaqatala</text>
 
-    <!-- 2026 Timeline -->
-    <section id="timeline" class="section reveal">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" data-i18n="tlTitle">2026 Xronologiyası</h2>
-          <p class="section-desc" data-i18n="tlDesc">İlin əsas mərhələləri rüblər üzrə.</p>
-        </div>
-        <div class="filter-row" id="quarterFilters" role="group" aria-label="Quarter filter">
-          <button type="button" class="filter-btn active" data-q="all" data-i18n="qAll">Hamısı</button>
-          <button type="button" class="filter-btn" data-q="Q1">Q1</button>
-          <button type="button" class="filter-btn" data-q="Q2">Q2</button>
-          <button type="button" class="filter-btn" data-q="Q3">Q3</button>
-          <button type="button" class="filter-btn" data-q="Q4">Q4</button>
-        </div>
-      </div>
-      <div class="card panel-pad">
-        <div class="timeline" id="timelineList"></div>
-      </div>
-    </section>
+            <!-- Gəncə-Daşkəsən (West) -->
+            <path class="map-zone" data-zone="ganja" d="M62,76 L120,82 L166,102 L148,144 L82,134 L52,102 Z" />
+            <text class="map-zone-label" x="110" y="114">Gəncə-Daşkəsən</text>
 
-    <!-- Moments Carousel (Ready for Real WebP Photography) -->
-    <section id="moments" class="section reveal">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" data-i18n="momTitle">2026-dan anlar</h2>
-          <p class="section-desc" data-i18n="momDesc">Sessiyalardan seçilmiş görüntülər (real WebP fotolar üçün assets/moment-1..4.webp).</p>
+            <!-- Bakı & Abşeron (East Peninsula) -->
+            <path class="map-zone" data-zone="baku" d="M326,70 L388,82 L426,112 L396,136 L342,126 L316,96 Z" />
+            <text class="map-zone-label" x="372" y="108">Bakı &amp; Abşeron</text>
+
+            <!-- Mərkəzi Aran (Center) -->
+            <path class="map-zone" data-zone="aran" d="M174,102 L310,96 L336,134 L318,184 L224,180 L170,148 Z" />
+            <text class="map-zone-label" x="252" y="144">Mərkəzi Aran</text>
+
+            <!-- Qarabağ & Şərqi Zəngəzur (South-West) -->
+            <path class="map-zone" data-zone="karabakh" d="M104,142 L166,152 L218,184 L196,226 L132,212 L96,174 Z" />
+            <text class="map-zone-label" x="158" y="188">Qarabağ</text>
+
+            <!-- Lənkəran-Astara (South-East) -->
+            <path class="map-zone" data-zone="lankaran" d="M266,188 L322,190 L338,256 L292,262 L262,226 Z" />
+            <text class="map-zone-label" x="300" y="226">Lənkəran-Astara</text>
+
+            <!-- Naxçıvan (Exclave) -->
+            <path class="map-zone" data-zone="nakhchivan" d="M24,186 L82,192 L94,232 L46,242 L18,214 Z" />
+            <text class="map-zone-label" x="56" y="218">Naxçıvan</text>
+          </svg>
+
+          <div id="zone-pills" class="zone-pills"></div>
         </div>
-      </div>
-      <div class="moments-strip">
-        <article class="moment-card" style="--m-bg:linear-gradient(135deg,#2b5d30,#3F7E44);">
-          <img src="assets/moment-1.webp" alt="İqlim Müzakirələri sessiyası" loading="lazy" decoding="async" onerror="this.remove();">
-          <div class="moment-caption">
-            <strong data-i18n="m1Title">İqlim Müzakirələri</strong>
-            <span data-i18n="m1Sub">128 qeydiyyat · Bakı, 2026</span>
+
+        <!-- Split Bar + Search + 39 Region Chips -->
+        <div>
+          <div class="split-box">
+            <div class="split-labels">
+              <span style="color:#0A97D9;" data-i18n="splitBaku">Bakı &amp; Abşeron: 46%</span>
+              <span style="color:#3F7E44;" data-i18n="splitRegions">Regionlar: 54%</span>
+            </div>
+            <div class="split-bar" aria-label="Baku vs Regions participation split">
+              <div class="split-baku"></div>
+              <div class="split-regions"></div>
+            </div>
           </div>
-        </article>
-        <article class="moment-card" style="--m-bg:linear-gradient(135deg,#8f0c44,#DD1367);">
-          <img src="assets/moment-2.webp" alt="Fərqli Dünya, Bərabər Gələcək" loading="lazy" decoding="async" onerror="this.remove();">
-          <div class="moment-caption">
-            <strong data-i18n="m2Title">Fərqli Dünya, Bərabər Gələcək</strong>
-            <span data-i18n="m2Sub">110 qeydiyyat · Bərabərlik sessiyaları</span>
-          </div>
-        </article>
-        <article class="moment-card" style="--m-bg:linear-gradient(135deg,#005582,#0077b6);">
-          <img src="assets/moment-3.webp" alt="İnteraktiv Case Workshop" loading="lazy" decoding="async" onerror="this.remove();">
-          <div class="moment-caption">
-            <strong data-i18n="m3Title">İnteraktiv Case Workshop</strong>
-            <span data-i18n="m3Sub">81 qeydiyyat · Komanda həlləri</span>
-          </div>
-        </article>
-        <article class="moment-card" style="--m-bg:linear-gradient(135deg,#b54816,#FD6925);">
-          <img src="assets/moment-4.webp" alt="NomadYouth Konsultasiya" loading="lazy" decoding="async" onerror="this.remove();">
-          <div class="moment-caption">
-            <strong data-i18n="m4Title">NomadYouth Konsultasiya</strong>
-            <span data-i18n="m4Sub">25 qeydiyyat · Mentorluq görüşləri</span>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- 2027 CTA (Real Action Endpoints) -->
-    <section id="join" class="section reveal">
-      <div class="card cta-box">
-        <h2 data-i18n="joinTitle">2027-də bizə qoşulun</h2>
-        <p data-i18n="joinDesc">Könüllü kimi komandaya qatılmaq və ya universitetinizdə birgə tədbir təşkil etmək üçün birbaşa müraciət edin.</p>
-        <div class="hero-ctas">
-          <!-- Replace YOUR_FORM_ID / email / LinkedIn slug with your live URLs -->
-          <a href="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btnVolunteer">Könüllü ol (2027)</a>
-          <a href="mailto:info@sdgyouth.az?subject=2027%20T%C9%99r%C9%99fda%C5%9Fl%C4%B1q%20T%C9%99klifi&body=Salam%20SDG%20Youth%20Community%20komandas%C4%B1%2C%0A%0A2027-ci%20il%20%C3%BCzr%C9%99%20%C9%99m%C9%99kda%C5%9Fl%C4%B1q%20imkanlar%C4%B1n%C4%B1%20m%C3%BCzakir%C9%99%20etm%C9%99k%20ist%C9%99yirik." class="btn btn-secondary" data-i18n="btnPartner">Tərəfdaşlıq üçün yaz</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-secondary" aria-label="LinkedIn">LinkedIn</a>
+          <div class="search-input-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input type="search" id="region-search" class="glass-pill search-input" autocomplete="off" data-i18n-placeholder="regionSearchPh" placeholder="Bölgə və ya şəhər axtar..." />
+          </div>
+
+          <div class="regions-meta">
+            <span id="region-count-label">39 / 39 bölgə</span>
+            <button type="button" id="btn-region-reset" class="hidden" style="font-size:0.76rem; font-weight:800; text-decoration:underline; color:var(--forest);" data-i18n="btnReset">Sıfırla</button>
+          </div>
+
+          <div id="regions-chips" class="chips-cloud"></div>
         </div>
       </div>
     </section>
 
-    <!-- Expandable Data Methodology -->
-    <details class="card methodology reveal">
-      <summary data-i18n="methTitle">Hesablama metodologiyası / Data Methodology</summary>
-      <ul>
-        <li data-i18n="meth1"><strong>Hesabat dövrü:</strong> 1 yanvar – 31 dekabr 2026-cı il.</li>
-        <li data-i18n="meth2"><strong>Unikal iştirakçı sayı (311):</strong> 344 ümumi qeydiyyat arasından eyni şəxsin təkrar qeydiyyatları təmizlənərək (deduplikasiya) hesablanmışdır.</li>
-        <li data-i18n="meth3"><strong>Açıq sessiyalar:</strong> Öncədən qeydiyyat tələb olunmayan 8 açıq sessiya əsas rəqəmlərdən ayrıca izlənilmişdir.</li>
-        <li data-i18n="meth4"><strong>Coğrafi əhatə (39 bölgə):</strong> İştirakçıların qeydiyyat zamanı qeyd etdiyi daimi yaşayış və ya təhsil bölgələri əsasında formalaşdırılmışdır.</li>
-      </ul>
-    </details>
+    <!-- 6. 2026 EVENT TIMELINE -->
+    <section id="timeline" class="glass-card section-card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="timeTitle">İlin xronologiyası</h2>
+          <p class="section-sub" data-i18n="timeSub">2026-cı il boyunca həyata keçirilən 12 tədbirin inkişaf xətti</p>
+        </div>
+
+        <div id="quarter-filters" class="quarter-filters" role="tablist"></div>
+      </div>
+
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <!-- 7. PARTICIPATING UNIVERSITIES -->
+    <section id="universities" class="glass-card section-card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="uniTitle">İştirakçı universitetlər</h2>
+          <p class="section-sub" data-i18n="uniSub">Tam adını görmək üçün universitetin üzərinə toxunun</p>
+        </div>
+
+        <div class="search-input-wrap" style="max-width:270px;">
+          <svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input type="search" id="uni-search" class="glass-pill search-input" autocomplete="off" data-i18n-placeholder="uniSearchPh" placeholder="Universitet axtar..." />
+        </div>
+      </div>
+
+      <div class="uni-banner">
+        <span id="uni-banner-badge" class="uni-banner-badge">12</span>
+        <span id="uni-banner-text" class="uni-banner-text" data-i18n="uniDefaultBanner">Tam adını görmək üçün aşağıdakı universitetlərdən birini seçin</span>
+      </div>
+
+      <div id="uni-grid" class="uni-grid"></div>
+      <p id="uni-empty" class="hidden" style="text-align:center; padding:20px; font-size:0.86rem; color:var(--forest-muted);" data-i18n="uniEmpty">Axtarışa uyğun universitet tapılmadı.</p>
+
+      <div class="uni-extra-wrap">
+        <div class="glass-pill uni-extra-pill">
+          <span class="pulse-dot"></span>
+          <span data-i18n="uniExtra">+ 8 qeydiyyatsız sessiya</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PARTICIPANT VOICES & PHOTO STRIP -->
+    <section id="voices" class="glass-card section-card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="voicesTitle">İştirakçı rəyləri və anlar</h2>
+          <p class="section-sub" data-i18n="voicesSub">2026 tədbirlərindən seçilmiş anlar və gənclərin təəssüratları</p>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" id="carousel-prev" class="carousel-btn" aria-label="Previous">&#8592;</button>
+          <button type="button" id="carousel-next" class="carousel-btn" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+
+      <div id="voices-carousel" class="carousel-track"></div>
+    </section>
+
+    <!-- 9. 2027 JOIN / PARTNER CTA CARD -->
+    <section id="join-2027" class="glass-card cta-card">
+      <h2 class="section-title" data-i18n="ctaTitle">2027-də bizə qoşul</h2>
+      <p class="section-sub" style="max-width:560px; margin:8px auto 0;" data-i18n="ctaSub">
+        Dayanıqlı gələcək qurmaq istəyən gənclər, universitet klubları və tərəfdaş təşkilatlar üçün qapımız açıqdır.
+      </p>
+
+      <div class="cta-actions">
+        <button type="button" id="btn-open-volunteer" class="btn-primary" data-i18n="ctaVolunteer">Könüllü ol (2027)</button>
+        <button type="button" id="btn-open-partner" class="btn-secondary" data-i18n="ctaPartner">Tərəfdaşlıq</button>
+      </div>
+
+      <div class="social-row">
+        <a href="https://instagram.com/sdgyouth.az" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
+        <a href="https://sdgyouth.az" target="_blank" rel="noopener noreferrer" class="social-btn">sdgyouth.az</a>
+      </div>
+    </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>© 2026 <strong>SDG Youth Community</strong> · <a href="https://naca10795-ops.github.io/sdg-impact-2026/" style="color:var(--accent);text-decoration:none;">sdg-impact-2026</a></div>
-        <button type="button" class="icon-btn" id="shareBtnFooter" data-i18n="shareBtn">Hesabatı paylaş</button>
+  <!-- FOOTER -->
+  <footer class="site-footer container">
+    <div class="glass-card footer-card">
+      <div>
+        <div style="font-weight:900; font-size:1rem;">SDG Youth Community</div>
+        <a href="https://sdgyouth.az" target="_blank" rel="noopener noreferrer" style="font-size:0.86rem; font-weight:700; color:var(--forest-light);">sdgyouth.az ↗</a>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" id="btn-share" class="btn-primary" data-i18n="btnShare">Hesabatı paylaş</button>
+        <button type="button" id="btn-print-footer" class="btn-secondary" data-i18n="btnPrintFooter">PDF / Çap et</button>
       </div>
     </div>
-    <div class="footer-stripe" aria-hidden="true"></div>
   </footer>
 
-  <!-- Project Deep-Dive Modal -->
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <!-- Bottom 17-Color UN SDG Stripe -->
+  <div class="sdg-stripe" aria-hidden="true">
+    <span style="background:#E5243B"></span><span style="background:#DDA63A"></span><span style="background:#4C9F38"></span>
+    <span style="background:#C5192D"></span><span style="background:#FF3A21"></span><span style="background:#26BDE2"></span>
+    <span style="background:#FCC30B"></span><span style="background:#A21942"></span><span style="background:#FD6925"></span>
+    <span style="background:#DD1367"></span><span style="background:#FD9D24"></span><span style="background:#BF8B2E"></span>
+    <span style="background:#3F7E44"></span><span style="background:#0A97D9"></span><span style="background:#56C02B"></span>
+    <span style="background:#00689D"></span><span style="background:#19486A"></span>
+  </div>
+
+  <!-- PROJECT DEEP-DIVE MODAL -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-proj-title">
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">×</button>
-      <div id="modalContent"></div>
+      <button type="button" class="modal-close" data-close-modal="project-modal" aria-label="Close">&times;</button>
+      <div id="modal-proj-body"></div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- 2027 VOLUNTEER / PARTNER INQUIRY MODAL -->
+  <div id="cta-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cta-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="cta-modal" aria-label="Close">&times;</button>
+      <h3 id="modal-cta-title" style="font-size:1.25rem; font-weight:900; margin-bottom:6px;"></h3>
+      <p id="modal-cta-desc" style="font-size:0.86rem; color:var(--forest-muted); margin-bottom:16px;"></p>
+      <form id="cta-form">
+        <div class="form-group">
+          <label for="cta-name" data-i18n="formName">Ad və Soyad</label>
+          <input id="cta-name" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="cta-email" data-i18n="formEmail">E-poçt ünvanı</label>
+          <input id="cta-email" type="email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="cta-org" data-i18n="formOrg">Universitet / Təşkilat</label>
+          <input id="cta-org" type="text" class="form-control" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;" data-i18n="formSubmit">Müraciəti göndər</button>
+      </form>
+    </div>
+  </div>
 
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="color:#56C02B;">✓</span>
+    <span id="toast-msg">Link kopyalandı!</span>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION LOGIC (100% SELF-CONTAINED VANILLA JS)
+       ========================================================================== -->
   <script>
-    const i18n = {
-      az: {
-        brandSub: '2026 İllik Hesabat',
-        pdfBtn: 'PDF',
-        navProjects: 'Layihələr',
-        navSdgs: 'DİM-lər',
-        navRegions: '39 Bölgə',
-        navUnis: 'Universitetlər',
-        navTimeline: 'Xronologiya',
-        navMoments: 'Anlar',
-        navJoin: '2027',
-        heroBadge: 'SDG Youth Community · 2026',
-        heroTitle: '2026 İllik Hesabat',
-        heroDesc: 'Gənclərin dayanıqlı inkişaf hədəfləri ətrafında birləşdiyi 12 tədbir, 39 bölgə və real təsir rəqəmləri — bir səhifədə.',
-        ctaExplore: 'Nəticələri araşdır',
-        shareBtn: 'Hesabatı paylaş',
-        kpiEvents: 'Tədbir',
-        kpiRegs: 'Qeydiyyat',
-        kpiUnique: 'Unikal gənc',
-        kpiRegions: 'Bölgə',
-        kpiAge: 'Orta yaş',
-        kpiUnis: 'Universitet',
-        coordTitle: '2026-ya baxış',
-        coordText: 'Bu il ölkənin 39 bölgəsindən və 12 ali təhsil müəssisəsindən gəncləri bir araya gətirərək dayanıqlı inkişaf mövzularında müzakirələr, praktik workshoplar və konsultasiya sessiyaları təşkil etdik. Hər bir rəqəmin arxasında tələbə təşəbbüsü, könüllü əməyi və real tərəfdaşlıq dayanır. 2027-ci ildə daha çox regionda və yeni layihələrlə görüşmək ümidi ilə.',
-        coordSign: '— SDG Youth Community Koordinasiya Komandası',
-        projTitle: 'Layihələr üzrə qeydiyyatlar',
-        projDesc: 'Ümumi 344 qeydiyyat. Detallar üçün istənilən layihəyə klikləyin.',
-        viewDonut: 'Halqa diaqram',
-        viewBars: 'Siyahı',
-        donutTotal: 'Cəmi qeydiyyat',
-        sdgTitle: 'DİM-lərə töhfə (SDG Matrix)',
-        sdgDesc: 'Uyğun layihələri yuxarıda filtrləmək üçün DİM kartına klikləyin.',
-        clearFilter: 'Filtri sıfırla',
-        regTitle: 'Coğrafi əhatə — 39 bölgə',
-        regDesc: 'Bakı və regionlar üzrə iştirakçı paylanması və axtarış.',
-        bakuLabel: 'Bakı və ətrafı',
-        regionsLabel: 'Digər 38 bölgə',
-        uniTitle: 'İştirakçı universitetlər (12)',
-        uniDesc: 'Tam adını görmək üçün universitet qısaltmasına toxunun.',
-        extraSessions: '+ 8 qeydiyyatsız sessiya',
-        partnersTitle: 'Tərəfdaşlar və dəstəkçilər',
-        partnersDesc: '2026-cı il tədbirlərimizə ev sahibliyi edən və əməkdaşlıq quran qurumlar.',
-        tlTitle: '2026 Xronologiyası',
-        tlDesc: 'İlin əsas mərhələləri rüblər üzrə.',
-        qAll: 'Hamısı',
-        momTitle: '2026-dan anlar',
-        momDesc: 'Sessiyalardan seçilmiş görüntülər (real WebP fotolar üçün assets/moment-1..4.webp).',
-        m1Title: 'İqlim Müzakirələri',
-        m1Sub: '128 qeydiyyat · Bakı, 2026',
-        m2Title: 'Fərqli Dünya, Bərabər Gələcək',
-        m2Sub: '110 qeydiyyat · Bərabərlik sessiyaları',
-        m3Title: 'İnteraktiv Case Workshop',
-        m3Sub: '81 qeydiyyat · Komanda həlləri',
-        m4Title: 'NomadYouth Konsultasiya',
-        m4Sub: '25 qeydiyyat · Mentorluq görüşləri',
-        joinTitle: '2027-də bizə qoşulun',
-        joinDesc: 'Könüllü kimi komandaya qatılmaq və ya universitetinizdə birgə tədbir təşkil etmək üçün birbaşa müraciət edin.',
-        btnVolunteer: 'Könüllü ol (2027)',
-        btnPartner: 'Tərəfdaşlıq üçün yaz',
-        methTitle: 'Hesablama metodologiyası',
-        meth1: '<strong>Hesabat dövrü:</strong> 1 yanvar – 31 dekabr 2026-cı il.',
-        meth2: '<strong>Unikal iştirakçı sayı (311):</strong> 344 ümumi qeydiyyat arasından eyni şəxsin təkrar qeydiyyatları təmizlənərək (deduplikasiya) hesablanmışdır.',
-        meth3: '<strong>Açıq sessiyalar:</strong> Öncədən qeydiyyat tələb olunmayan 8 açıq sessiya əsas rəqəmlərdən ayrıca izlənilmişdir.',
-        meth4: '<strong>Coğrafi əhatə (39 bölgə):</strong> İştirakçıların qeydiyyat zamanı qeyd etdiyi daimi yaşayış və ya təhsil bölgələri əsasında formalaşdırılmışdır.',
-        copied: 'Link kopyalandı!',
-        regUnit: 'qeydiyyat'
-      },
-      en: {
-        brandSub: '2026 Annual Report',
-        pdfBtn: 'PDF',
-        navProjects: 'Projects',
-        navSdgs: 'SDGs',
-        navRegions: '39 Regions',
-        navUnis: 'Universities',
-        navTimeline: 'Timeline',
-        navMoments: 'Moments',
-        navJoin: '2027',
-        heroBadge: 'SDG Youth Community · 2026',
-        heroTitle: '2026 Annual Report',
-        heroDesc: '12 events, 39 regions, and real impact figures bringing youth together around the Sustainable Development Goals.',
-        ctaExplore: 'Explore results',
-        shareBtn: 'Share report',
-        kpiEvents: 'Events',
-        kpiRegs: 'Registrations',
-        kpiUnique: 'Unique youth',
-        kpiRegions: 'Regions',
-        kpiAge: 'Avg. age',
-        kpiUnis: 'Universities',
-        coordTitle: 'Looking back at 2026',
-        coordText: 'This year we brought together young people from 39 regions and 12 universities for discussions, hands-on workshops, and consultation sessions on sustainable development. Behind every number stands student initiative, volunteer effort, and meaningful partnership. We look forward to reaching even more regions in 2027.',
-        coordSign: '— SDG Youth Community Coordination Team',
-        projTitle: 'Registrations by project',
-        projDesc: '344 total registrations. Click any project for details.',
-        viewDonut: 'Donut chart',
-        viewBars: 'List view',
-        donutTotal: 'Total regs',
-        sdgTitle: 'SDG Alignment Matrix',
-        sdgDesc: 'Click an SDG tile to filter matching projects above.',
-        clearFilter: 'Reset filter',
-        regTitle: 'Geographic reach — 39 regions',
-        regDesc: 'Baku vs. regional breakdown and searchable region list.',
-        bakuLabel: 'Baku & surroundings',
-        regionsLabel: '38 other regions',
-        uniTitle: 'Participating universities (12)',
-        uniDesc: 'Tap any abbreviation to view the full institution name.',
-        extraSessions: '+ 8 open walk-in sessions',
-        partnersTitle: 'Partners & supporters',
-        partnersDesc: 'Institutions and student communities collaborating with us in 2026.',
-        tlTitle: '2026 Timeline',
-        tlDesc: 'Key milestones across the year by quarter.',
-        qAll: 'All',
-        momTitle: 'Moments from 2026',
-        momDesc: 'Selected highlights (drop real WebP photos into assets/moment-1..4.webp).',
-        m1Title: 'Climate Discussions',
-        m1Sub: '128 registrations · Baku, 2026',
-        m2Title: 'Different World, Equal Future',
-        m2Sub: '110 registrations · Equality sessions',
-        m3Title: 'Interactive Case Workshop',
-        m3Sub: '81 registrations · Team solutions',
-        m4Title: 'NomadYouth Consultation',
-        m4Sub: '25 registrations · Mentoring sessions',
-        joinTitle: 'Join us in 2027',
-        joinDesc: 'Apply directly to volunteer with the team or partner with us to host a session at your university.',
-        btnVolunteer: 'Volunteer (2027)',
-        btnPartner: 'Email for partnership',
-        methTitle: 'Data Methodology',
-        meth1: '<strong>Reporting period:</strong> January 1 – December 31, 2026.',
-        meth2: '<strong>Unique youth (311):</strong> Deduplicated across 344 total registrations.',
-        meth3: '<strong>Open sessions:</strong> 8 walk-in sessions without prior registration are tracked separately.',
-        meth4: '<strong>Geographic reach (39 regions):</strong> Compiled from participants’ self-reported residence or study region.',
-        copied: 'Link copied to clipboard!',
-        regUnit: 'registrations'
+    (function () {
+      'use strict';
+
+      /* 1. STATE */
+      let lang = 'az'; // 'az' | 'en'
+      let chartView = 'donut'; // 'donut' | 'bars'
+      let selectedSdg = null; // null | 4 | 5 | 10 | 13 | 17
+      let selectedZone = 'all';
+      let selectedQuarter = 'all';
+      let selectedUni = null;
+      let ctaMode = 'volunteer';
+
+      /* 2. BILINGUAL DICTIONARY */
+      const I18N = {
+        az: {
+          headerBadge: '2026',
+          btnPdf: 'PDF / Çap',
+          navMetrics: 'Göstəricilər',
+          navProjects: 'Layihələr',
+          navSdg: 'DİM-lər',
+          navRegions: 'Bölgələr',
+          navTimeline: 'Xronologiya',
+          navUniversities: 'Universitetlər',
+          navVoices: 'Rəylər',
+          navJoin: 'Qoşul',
+          heroTitle: '2026 İllik Hesabat',
+          heroSubtitle: 'SDG Youth Community-nin 2026-cı il ərzində Azərbaycan gəncləri ilə həyata keçirdiyi dayanıqlı inkişaf təşəbbüsləri və əsas təsir göstəriciləri.',
+          heroCta: 'Göstəriciləri kəşf et ↓',
+          kpiEvents: 'Tədbir',
+          kpiRegistrations: 'Qeydiyyat',
+          kpiUniqueYouth: 'Unikal Gənc',
+          kpiRegions: 'Bölgə',
+          kpiAvgAge: 'Orta Yaş',
+          kpiUniversities: 'Universitet',
+          projTitle: 'Layihələr üzrə qeydiyyat',
+          projSub: 'Ümumi 344 qeydiyyat • Ətraflı məlumat üçün istənilən layihəyə toxunun',
+          viewDonut: 'Diaqram',
+          viewBars: 'Zolaqlar',
+          totalReg: 'Cəmi qeydiyyat',
+          donutHint: 'Ətraflı pəncərə üçün hissəyə və ya karta klikləyin',
+          moreDetails: 'Ətraflı →',
+          sdgTitle: 'DİM-lərə töhfə',
+          sdgSub: '2026 layihələrinin BMT Dayanıqlı İnkişaf Məqsədləri ilə uyğunluğu',
+          btnAll: 'Hamısı',
+          sdgAllTitle: 'Bütün Hədəf DİM-lər (5 əsas məqsəd)',
+          sdgAllDesc: '2026-cı ildə həyata keçirilən 4 əsas layihə və 12 tədbir təhsil, gender bərabərliyi, bərabərsizliyin azaldılması, iqlim fəaliyyəti və tərəfdaşlıq istiqamətlərində birbaşa təsir yaradıb.',
+          sdgAlignedProjects: 'Uyğun layihələr:',
+          regTitle: '39 Bölgə üzrə əhatə',
+          regSub: 'Xəritədə zona seçin və ya axtarışla bölgələri filtrləyin',
+          splitBaku: 'Bakı & Abşeron: 46%',
+          splitRegions: 'Regionlar: 54%',
+          regionSearchPh: 'Bölgə və ya şəhər axtar...',
+          btnReset: 'Sıfırla',
+          regionsWord: 'bölgə',
+          timeTitle: 'İlin xronologiyası',
+          timeSub: '2026-cı il boyunca həyata keçirilən 12 tədbirin inkişaf xətti',
+          uniTitle: 'İştirakçı universitetlər',
+          uniSub: 'Tam adını görmək üçün universitetin üzərinə toxunun',
+          uniSearchPh: 'Universitet axtar...',
+          uniDefaultBanner: 'Tam adını görmək üçün aşağıdakı universitetlərdən birini seçin',
+          uniEmpty: 'Axtarışa uyğun universitet tapılmadı.',
+          uniExtra: '+ 8 qeydiyyatsız sessiya',
+          voicesTitle: 'İştirakçı rəyləri və anlar',
+          voicesSub: '2026 tədbirlərindən seçilmiş anlar və gənclərin təəssüratları',
+          ctaTitle: '2027-də bizə qoşul',
+          ctaSub: 'Dayanıqlı gələcək qurmaq istəyən gənclər, universitet klubları və tərəfdaş təşkilatlar üçün qapımız açıqdır.',
+          ctaVolunteer: 'Könüllü ol (2027)',
+          ctaPartner: 'Tərəfdaşlıq',
+          btnShare: 'Hesabatı paylaş',
+          btnPrintFooter: 'PDF / Çap et',
+          formName: 'Ad və Soyad',
+          formEmail: 'E-poçt ünvanı',
+          formOrg: 'Universitet / Təşkilat',
+          formSubmit: 'Müraciəti göndər',
+          toastCopied: 'Hesabat linki kopyalandı!',
+          toastShared: 'Hesabat paylaşıldı!',
+          toastSubmitted: 'Müraciətiniz qeydə alındı! Təşəkkür edirik.',
+          modalOutcomes: 'Əsas nəticələr:',
+          modalSdgs: 'Hədəf DİM-lər (keçid üçün klikləyin):',
+          regUnit: 'qeydiyyat'
+        },
+        en: {
+          headerBadge: '2026',
+          btnPdf: 'Save PDF',
+          navMetrics: 'Metrics',
+          navProjects: 'Projects',
+          navSdg: 'SDGs',
+          navRegions: 'Regions',
+          navTimeline: 'Timeline',
+          navUniversities: 'Universities',
+          navVoices: 'Voices',
+          navJoin: 'Join',
+          heroTitle: '2026 Annual Impact Report',
+          heroSubtitle: 'Youth-led sustainable development initiatives and key 2026 impact figures across Azerbaijan by SDG Youth Community.',
+          heroCta: 'Explore the metrics ↓',
+          kpiEvents: 'Events',
+          kpiRegistrations: 'Registrations',
+          kpiUniqueYouth: 'Unique Youth',
+          kpiRegions: 'Regions',
+          kpiAvgAge: 'Average Age',
+          kpiUniversities: 'Universities',
+          projTitle: 'Project Registrations',
+          projSub: '344 total registrations • Tap any project for a deep dive',
+          viewDonut: 'Donut Chart',
+          viewBars: 'Progress Bars',
+          totalReg: 'Total registrations',
+          donutHint: 'Click any segment or card to open project details',
+          moreDetails: 'Details →',
+          sdgTitle: 'SDG Alignment',
+          sdgSub: 'How our 2026 initiatives contributed to the UN Sustainable Development Goals',
+          btnAll: 'All',
+          sdgAllTitle: 'All Target SDGs (5 Core Goals)',
+          sdgAllDesc: 'Across 4 flagship projects and 12 events in 2026, our community drove measurable youth engagement in education, gender equality, reduced inequalities, climate action, and partnerships.',
+          sdgAlignedProjects: 'Aligned projects:',
+          regTitle: '39 Regions Reached',
+          regSub: 'Click a zone on the map or search to filter all 39 regions',
+          splitBaku: 'Baku & Absheron: 46%',
+          splitRegions: 'Regions: 54%',
+          regionSearchPh: 'Search city or region...',
+          btnReset: 'Reset',
+          regionsWord: 'regions',
+          timeTitle: '2026 Event Timeline',
+          timeSub: 'Progression of our 12 events across all four quarters of 2026',
+          uniTitle: 'Participating Universities',
+          uniSub: 'Tap any university pill to view its full name',
+          uniSearchPh: 'Search university...',
+          uniDefaultBanner: 'Select a university below to view its full name',
+          uniEmpty: 'No matching universities found.',
+          uniExtra: '+ 8 unregistered sessions',
+          voicesTitle: 'Participant Voices & Moments',
+          voicesSub: 'Highlights from 2026 sessions and reflections from youth participants',
+          ctaTitle: 'Join Us in 2027',
+          ctaSub: 'Our doors are open to passionate youth volunteers, university clubs, and institutional partners.',
+          ctaVolunteer: 'Volunteer (2027)',
+          ctaPartner: 'Partner With Us',
+          btnShare: 'Share Report',
+          btnPrintFooter: 'Save PDF / Print',
+          formName: 'Full Name',
+          formEmail: 'Email Address',
+          formOrg: 'University / Organization',
+          formSubmit: 'Submit Inquiry',
+          toastCopied: 'Report link copied!',
+          toastShared: 'Report shared!',
+          toastSubmitted: 'Your inquiry has been recorded! Thank you.',
+          modalOutcomes: 'Key Outcomes:',
+          modalSdgs: 'Target SDGs (click to inspect):',
+          regUnit: 'registrations'
+        }
+      };
+
+      /* 3. EXACT 2026 DATA */
+      const SDG_WHEEL_COLORS = [
+        '#E5243B', '#DDA63A', '#4C9F38', '#C5192D', '#FF3A21', '#26BDE2',
+        '#FCC30B', '#A21942', '#FD6925', '#DD1367', '#FD9D24', '#BF8B2E',
+        '#3F7E44', '#0A97D9', '#56C02B', '#00689D', '#19486A'
+      ];
+
+      const SDGS = {
+        4: {
+          num: 4, color: '#C5192D',
+          az: { title: 'Keyfiyyətli Təhsil', desc: 'İnteraktiv Case Workshop və NomadYouth konsultasiyaları vasitəsilə gənclərin praktiki problem həll etmə və dayanıqlı inkişaf bacarıqları gücləndirilib.' },
+          en: { title: 'Quality Education', desc: 'Strengthened youth problem-solving and sustainability competencies through Interactive Case Workshops and NomadYouth consultation sessions.' }
+        },
+        5: {
+          num: 5, color: '#FF3A21',
+          az: { title: 'Gender Bərabərliyi', desc: '“Fərqli Dünya, Bərabər Gələcək” proqramı çərçivəsində bərabər imkanlar, inklüziv liderlik və gənc qadınların ictimai fəallığı təşviq edilib.' },
+          en: { title: 'Gender Equality', desc: 'Promoted equal opportunities, inclusive leadership, and young women’s civic participation through the Different World, Equal Future program.' }
+        },
+        10: {
+          num: 10, color: '#DD1367',
+          az: { title: 'Bərabərsizliyin Azaldılması', desc: '39 bölgədən gənclərin proqramlara əlçatanlığı artırılaraq paytaxt və regionlar arasında bilik və şəbəkələşmə körpüsü qurulub.' },
+          en: { title: 'Reduced Inequalities', desc: 'Expanded access for youth across 39 regions, bridging knowledge and networking gaps between Baku and regional communities.' }
+        },
+        13: {
+          num: 13, color: '#3F7E44',
+          az: { title: 'İqlim Dəyişikliyinə Qarşı Mübarizə', desc: '128 qeydiyyatla ilin ən böyük seriyası olan İqlim Müzakirələri gəncləri yerli ekoloji həllər və iqlim savadlılığı ətrafında birləşdirib.' },
+          en: { title: 'Climate Action', desc: 'Climate Discussions—our largest 2026 series with 128 registrations—mobilized youth around climate literacy and local environmental solutions.' }
+        },
+        17: {
+          num: 17, color: '#19486A',
+          az: { title: 'Məqsədlər Naminə Tərəfdaşlıq', desc: '12 universitet və tərəfdaş gənclər təşkilatları ilə birgə sessiyalar keçirilərək davamlı əməkdaşlıq ekosistemi formalaşdırılıb.' },
+          en: { title: 'Partnerships for the Goals', desc: 'Built a collaborative youth ecosystem through joint sessions with 12 universities and partner civil-society initiatives.' }
+        }
+      };
+
+      const TOTAL_REG = 344;
+      const PROJECTS = [
+        {
+          id: 'iqlim', count: 128, pct: 37.2, color: '#0A97D9', sdgs: [13, 17],
+          az: {
+            name: 'İqlim Müzakirələri',
+            summary: 'Gənclərin iqlim dəyişikliyi, yaşıl keçid və yerli ekoloji təşəbbüslər üzrə dialoq platformasıdır. Ekspertlər və tələbələr birgə praktiki həll yolları müzakirə ediblər.',
+            outcomes: ['128 qeydiyyatla 2026-cı ilin ən yüksək iştiraklı layihəsi', 'Yaşıl kampus və tullantıların azaldılması üzrə gənclər təklifləri', 'Universitetlər arası iqlim tərəfdaşlığı şəbəkəsinin genişlənməsi']
+          },
+          en: {
+            name: 'Climate Discussions',
+            summary: 'A flagship youth dialogue platform focused on climate change, green transition, and local environmental action. Students and experts co-created practical sustainability ideas.',
+            outcomes: ['Highest-attended 2026 program with 128 registrations', 'Youth-led proposals on green campuses and waste reduction', 'Expanded inter-university climate action partnerships']
+          }
+        },
+        {
+          id: 'ferqli', count: 110, pct: 32.0, color: '#FD6925', sdgs: [10, 5],
+          az: {
+            name: 'Fərqli Dünya, Bərabər Gələcək',
+            summary: 'İnklüziv cəmiyyət, gender bərabərliyi və regional gənclərin bərabər imkanlarına həsr olunmuş interaktiv sessiyalar silsiləsidir. Müxtəlif bölgələrdən gənclər bir araya gətirilib.',
+            outcomes: ['110 qeydiyyat və yüksək regional təmsilçilik', 'İnklüziv liderlik və sosial bərabərlik üzrə praktiki müzakirələr', 'Region gəncləri arasında davamlı dəstək şəbəkəsi']
+          },
+          en: {
+            name: 'Different World, Equal Future',
+            summary: 'An interactive series dedicated to inclusive communities, gender equality, and equal opportunities for regional youth. It connected participants from diverse backgrounds across Azerbaijan.',
+            outcomes: ['110 registrations with strong regional representation', 'Interactive dialogues on inclusive leadership and social equity', 'Lasting peer-support network among regional youth']
+          }
+        },
+        {
+          id: 'case', count: 81, pct: 23.5, color: '#E5243B', sdgs: [4, 17],
+          az: {
+            name: 'İnteraktiv Case Workshop',
+            summary: 'Komanda işi və real DİM keyslərinin həllinə əsaslanan praktiki təlim formatıdır. İştirakçılar məhdud vaxt ərzində layihə prototipləri hazırlayıb təqdim ediblər.',
+            outcomes: ['81 qeydiyyat və komanda əsaslı problem həlli təcrübəsi', 'Real dayanıqlı inkişaf keysləri üzrə təqdimatlar', 'Tələbələrin analitik düşüncə və layihə yazma bacarıqlarının artması']
+          },
+          en: {
+            name: 'Interactive Case Workshop',
+            summary: 'A hands-on training format built around teamwork and solving real-world SDG case challenges. Participants designed and pitched actionable project prototypes.',
+            outcomes: ['81 registrations with team-based case-solving experience', 'Student pitches tackling real local sustainability challenges', 'Boosted analytical thinking and project-design skills']
+          }
+        },
+        {
+          id: 'nomad', count: 25, pct: 7.3, color: '#26BDE2', sdgs: [4, 10],
+          az: {
+            name: 'NomadYouth Konsultasiya',
+            summary: 'Gənclərin təhsil, karyera və beynəlxalq proqramlara çıxış imkanlarını artıran fərdi və kiçik qrup konsultasiyalarıdır. Mentorluq dəstəyi ilə gənclərin yol xəritəsi formalaşdırılıb.',
+            outcomes: ['25 gəncə birbaşa mentorluq və konsultasiya dəstəyi', 'Beynəlxalq mübadilə və təqaüd imkanları üzrə bələdçilik', 'Bölgə gənclərinin qlobal imkanlara çıxışının asanlaşdırılması']
+          },
+          en: {
+            name: 'NomadYouth Consultation',
+            summary: 'Focused small-group and one-on-one consultations expanding youth access to education, career, and international opportunities. Mentors helped participants map clear next steps.',
+            outcomes: ['Direct mentorship and guidance for 25 youth participants', 'Actionable roadmaps for scholarships and international programs', 'Improved access to global opportunities for regional youth']
+          }
+        }
+      ];
+
+      const ZONES = [
+        { id: 'all', az: 'Hamısı (39)', en: 'All (39)' },
+        { id: 'baku', az: 'Bakı & Abşeron', en: 'Baku & Absheron' },
+        { id: 'quba', az: 'Quba-Xaçmaz', en: 'Quba-Khachmaz' },
+        { id: 'sheki', az: 'Şəki-Zaqatala', en: 'Shaki-Zaqatala' },
+        { id: 'ganja', az: 'Gəncə-Daşkəsən', en: 'Ganja-Dashkasan' },
+        { id: 'karabakh', az: 'Qarabağ & Şərqi Zəngəzur', en: 'Karabakh & East Zangezur' },
+        { id: 'aran', az: 'Mərkəzi Aran', en: 'Central Aran' },
+        { id: 'lankaran', az: 'Lənkəran-Astara', en: 'Lankaran-Astara' },
+        { id: 'nakhchivan', az: 'Naxçıvan', en: 'Nakhchivan' }
+      ];
+
+      // Exact 39 Azerbaijani cities/regions mapped to zones
+      const REGIONS_39 = [
+        { name: 'Bakı', zone: 'baku' }, { name: 'Sumqayıt', zone: 'baku' }, { name: 'Xırdalan', zone: 'baku' },
+        { name: 'Quba', zone: 'quba' }, { name: 'Xaçmaz', zone: 'quba' }, { name: 'Qusar', zone: 'quba' },
+        { name: 'Şamaxı', zone: 'sheki' }, { name: 'İsmayıllı', zone: 'sheki' }, { name: 'Qəbələ', zone: 'sheki' },
+        { name: 'Şəki', zone: 'sheki' }, { name: 'Zaqatala', zone: 'sheki' }, { name: 'Balakən', zone: 'sheki' },
+        { name: 'Qax', zone: 'sheki' }, { name: 'Oğuz', zone: 'sheki' },
+        { name: 'Gəncə', zone: 'ganja' }, { name: 'Qazax', zone: 'ganja' }, { name: 'Tovuz', zone: 'ganja' },
+        { name: 'Ağstafa', zone: 'ganja' }, { name: 'Şəmkir', zone: 'ganja' }, { name: 'Göygöl', zone: 'ganja' },
+        { name: 'Ağdam', zone: 'karabakh' }, { name: 'Şuşa', zone: 'karabakh' }, { name: 'Xankəndi', zone: 'karabakh' },
+        { name: 'Füzuli', zone: 'karabakh' }, { name: 'Cəbrayıl', zone: 'karabakh' }, { name: 'Laçın', zone: 'karabakh' },
+        { name: 'Mingəçevir', zone: 'aran' }, { name: 'Bərdə', zone: 'aran' }, { name: 'Yevlax', zone: 'aran' },
+        { name: 'Sabirabad', zone: 'aran' }, { name: 'Saatlı', zone: 'aran' }, { name: 'Şirvan', zone: 'aran' },
+        { name: 'Salyan', zone: 'aran' }, { name: 'Neftçala', zone: 'aran' },
+        { name: 'Lənkəran', zone: 'lankaran' }, { name: 'Masallı', zone: 'lankaran' }, { name: 'Cəlilabad', zone: 'lankaran' },
+        { name: 'Astara', zone: 'lankaran' },
+        { name: 'Naxçıvan', zone: 'nakhchivan' }
+      ];
+
+      const TIMELINE_EVENTS = [
+        {
+          q: 'Q1', color: '#26BDE2',
+          az: { date: 'R1 • Yanvar – Mart 2026', badge: '3 Tədbir', title: '2026 Başlanğıc & NomadYouth Konsultasiyaları', desc: 'İlin açılış sessiyası, könüllü komandasının formalaşması və 25 gənc üçün fərdi NomadYouth konsultasiya görüşləri.' },
+          en: { date: 'Q1 • Jan – Mar 2026', badge: '3 Events', title: '2026 Kickoff & NomadYouth Consultations', desc: 'Annual kickoff session, volunteer onboarding, and targeted NomadYouth mentorship consultations for 25 youth.' }
+        },
+        {
+          q: 'Q2', color: '#E5243B',
+          az: { date: 'R2 • Aprel – İyun 2026', badge: '3 Tədbir', title: 'İnteraktiv Case Workshop & Kampus Sessiyaları', desc: '81 qeydiyyatla praktiki DİM keys həlləri və 12 universitetdə tələbələrlə canlı kampus görüşləri.' },
+          en: { date: 'Q2 • Apr – Jun 2026', badge: '3 Events', title: 'Interactive Case Workshops & Campus Sessions', desc: 'Hands-on SDG case-solving workshops (81 registrations) alongside live campus sessions across 12 universities.' }
+        },
+        {
+          q: 'Q3', color: '#FD6925',
+          az: { date: 'R3 • İyul – Sentyabr 2026', badge: '3 Tədbir', title: 'Fərqli Dünya, Bərabər Gələcək — Regional Dalğa', desc: '110 qeydiyyatla bərabərlik və inklüzivlik mövzularında sessiyalar, 39 bölgədən gənclərin fəal qoşulması.' },
+          en: { date: 'Q3 • Jul – Sep 2026', badge: '3 Events', title: 'Different World, Equal Future — Regional Wave', desc: 'Inclusion and equality sessions (110 registrations) driving active participation from youth across 39 regions.' }
+        },
+        {
+          q: 'Q4', color: '#3F7E44',
+          az: { date: 'R4 • Oktyabr – Dekabr 2026', badge: '3 Tədbir', title: 'İqlim Müzakirələri & 2026 İllik Yekun', desc: '128 qeydiyyatla ilin ən böyük iqlim dialoqları, +8 qeydiyyatsız sessiyanın yekunu və 2026 Təsir Hesabatının təqdimatı.' },
+          en: { date: 'Q4 • Oct – Dec 2026', badge: '3 Events', title: 'Climate Discussions & 2026 Impact Wrap-up', desc: 'Our largest climate dialogue series (128 registrations), completion of +8 unregistered sessions, and the 2026 Impact Report launch.' }
+        }
+      ];
+
+      const UNIVERSITIES = [
+        { short: 'BDU', color: '#0A97D9', az: 'Bakı Dövlət Universiteti', en: 'Baku State University' },
+        { short: 'UNEC', color: '#E5243B', az: 'Azərbaycan Dövlət İqtisad Universiteti', en: 'Azerbaijan State University of Economics' },
+        { short: 'ADPU', color: '#4C9F38', az: 'Azərbaycan Dövlət Pedaqoji Universiteti', en: 'Azerbaijan State Pedagogical University' },
+        { short: 'ADNSU', color: '#FD6925', az: 'Azərbaycan Dövlət Neft və Sənaye Universiteti', en: 'Azerbaijan State Oil and Industry University' },
+        { short: 'SDU', color: '#00689D', az: 'Sumqayıt Dövlət Universiteti', en: 'Sumgayit State University' },
+        { short: 'UFAZ', color: '#A21942', az: 'Azərbaycan-Fransız Universiteti', en: 'French-Azerbaijani University' },
+        { short: 'BMU', color: '#DDA63A', az: 'Bakı Mühəndislik Universiteti', en: 'Baku Engineering University' },
+        { short: 'Xəzər', color: '#19486A', az: 'Xəzər Universiteti', en: 'Khazar University' },
+        { short: 'ADU', color: '#DD1367', az: 'Azərbaycan Dillər Universiteti', en: 'Azerbaijan University of Languages' },
+        { short: 'ATMU', color: '#26BDE2', az: 'Azərbaycan Turizm və Menecment Universiteti', en: 'Azerbaijan Tourism and Management University' },
+        { short: 'AzTU', color: '#3F7E44', az: 'Azərbaycan Texniki Universiteti', en: 'Azerbaijan Technical University' },
+        { short: 'Qərbi Kaspi', color: '#BF8B2E', az: 'Qərbi Kaspi Universiteti', en: 'Western Caspian University' }
+      ];
+
+      const MOMENTS_AND_VOICES = [
+        {
+          type: 'moment',
+          gradient: 'linear-gradient(135deg, #0A97D9, #3F7E44)',
+          az: { tag: 'İqlim Müzakirələri', title: 'Yaşıl Gələcək Dialoqu', caption: '128 gəncin iştirakı ilə interaktiv iqlim paneli və qrup işi.' },
+          en: { tag: 'Climate Discussions', title: 'Green Future Dialogue', caption: 'Interactive climate panel and group breakout with 128 registrations.' }
+        },
+        {
+          type: 'quote',
+          az: { text: '“İqlim Müzakirələri sayəsində öz universitetimdə ekoloji təşəbbüs başlatmaq üçün həm bilik, həm də komanda tapdım.”', author: 'Aysel M.', role: 'BDU • İştirakçı' },
+          en: { text: '“Through Climate Discussions, I found both the knowledge and the teammates to launch an eco-initiative at my university.”', author: 'Aysel M.', role: 'BSU • Participant' }
+        },
+        {
+          type: 'moment',
+          gradient: 'linear-gradient(135deg, #FD6925, #DD1367)',
+          az: { tag: 'Bərabər Gələcək', title: 'Regional Gənclər Görüşü', caption: 'Müxtəlif bölgələrdən gənclərin inklüziv liderlik müzakirəsi.' },
+          en: { tag: 'Equal Future', title: 'Regional Youth Gathering', caption: 'Inclusive leadership dialogue uniting youth from across the regions.' }
+        },
+        {
+          type: 'quote',
+          az: { text: '“Case Workshop bizə nəzəriyyəni real DİM layihəsinə çevirməyi öyrətdi. 3 saat ərzində ilk prototipimizi təqdim etdik!”', author: 'Murad R.', role: 'UNEC • İştirakçı' },
+          en: { text: '“The Case Workshop taught us how to turn theory into a real SDG project. We pitched our first prototype in just 3 hours!”', author: 'Murad R.', role: 'UNEC • Participant' }
+        },
+        {
+          type: 'moment',
+          gradient: 'linear-gradient(135deg, #E5243B, #19486A)',
+          az: { tag: 'Case Workshop', title: 'Komanda Prototip Təqdimatı', caption: '81 qeydiyyatla praktiki problem həlli və mentor rəyləri.' },
+          en: { tag: 'Case Workshop', title: 'Team Prototype Pitches', caption: 'Hands-on problem solving and mentor feedback with 81 registrations.' }
+        },
+        {
+          type: 'quote',
+          az: { text: '“NomadYouth konsultasiyası mənə beynəlxalq gənclər proqramına müraciət etmək üçün aydın yol xəritəsi verdi.”', author: 'Nigar Ə.', role: 'Şəki • İştirakçı' },
+          en: { text: '“The NomadYouth consultation gave me a clear roadmap to apply for international youth exchange programs.”', author: 'Nigar A.', role: 'Shaki • Participant' }
+        },
+        {
+          type: 'moment',
+          gradient: 'linear-gradient(135deg, #26BDE2, #4C9F38)',
+          az: { tag: 'NomadYouth', title: 'Fərdi Mentorluq Sessiyası', caption: 'Region gəncləri üçün karyera və təhsil imkanları bələdçiliyi.' },
+          en: { tag: 'NomadYouth', title: '1-on-1 Mentorship Session', caption: 'Career and international education guidance for regional youth.' }
+        }
+      ];
+
+      /* 4. HELPER: SVG SDG WHEEL */
+      function renderSDGWheel() {
+        const svg = document.getElementById('sdg-wheel-svg');
+        if (!svg) return;
+        const cx = 50, cy = 50, rOut = 46, rIn = 24;
+        const step = 360 / SDG_WHEEL_COLORS.length;
+        SDG_WHEEL_COLORS.forEach((color, i) => {
+          const s = ((i * step - 90 + 0.9) * Math.PI) / 180;
+          const e = (((i + 1) * step - 90 - 0.9) * Math.PI) / 180;
+          const d = [
+            `M ${(cx + rOut * Math.cos(s)).toFixed(2)} ${(cy + rOut * Math.sin(s)).toFixed(2)}`,
+            `A ${rOut} ${rOut} 0 0 1 ${(cx + rOut * Math.cos(e)).toFixed(2)} ${(cy + rOut * Math.sin(e)).toFixed(2)}`,
+            `L ${(cx + rIn * Math.cos(e)).toFixed(2)} ${(cy + rIn * Math.sin(e)).toFixed(2)}`,
+            `A ${rIn} ${rIn} 0 0 0 ${(cx + rIn * Math.cos(s)).toFixed(2)} ${(cy + rIn * Math.sin(s)).toFixed(2)} Z`
+          ].join(' ');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', color);
+          svg.appendChild(path);
+        });
       }
-    };
 
-    const projects = [
-      {
-        id: 'climate',
-        nameAz: 'İqlim Müzakirələri',
-        nameEn: 'Climate Discussions',
-        count: 128,
-        color: '#3F7E44',
-        sdgs: [4, 13, 17],
-        descAz: 'Gənclər üçün iqlim dəyişikliyi, yaşıl enerji keçidi və dayanıqlı şəhər həlləri üzrə interaktiv panel və qrup müzakirələri.',
-        descEn: 'Interactive panels and group discussions covering climate action, green transition, and sustainable urban solutions for youth.'
-      },
-      {
-        id: 'equality',
-        nameAz: 'Fərqli Dünya, Bərabər Gələcək',
-        nameEn: 'Different World, Equal Future',
-        count: 110,
-        color: '#DD1367',
-        sdgs: [5, 10, 17],
-        descAz: 'İnklüzivlik, gender bərabərliyi və bərabər imkanların təşviqinə həsr olunmuş maarifləndirici sessiyalar.',
-        descEn: 'Awareness sessions focused on inclusivity, gender equality, and equal opportunities in education and society.'
-      },
-      {
-        id: 'workshop',
-        nameAz: 'İnteraktiv Case Workshop',
-        nameEn: 'Interactive Case Workshop',
-        count: 81,
-        color: '#0077b6',
-        sdgs: [4, 13, 17],
-        descAz: 'Tələbə komandalarının real dayanıqlı inkişaf problemlərini analiz edib təqdimat hazırladığı praktik workshop seriyası.',
-        descEn: 'Hands-on workshops where student teams analyze real sustainability challenges and pitch practical solutions.'
-      },
-      {
-        id: 'nomad',
-        nameAz: 'NomadYouth Konsultasiya',
-        nameEn: 'NomadYouth Consultation',
-        count: 25,
-        color: '#FD6925',
-        sdgs: [4, 10, 17],
-        descAz: 'Gənclər üçün təhsil, karyera və beynəlxalq imkanlar üzrə fərdi mentorluq və konsultasiya görüşləri.',
-        descEn: 'Small-group mentoring and consultation sessions focused on education pathways, careers, and global youth programs.'
+      /* 5. READING PROGRESS BAR */
+      function initScrollProgress() {
+        const bar = document.getElementById('reading-progress-bar');
+        const update = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          bar.style.width = pct + '%';
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
       }
-    ];
 
-    const sdgs = [
-      { id: 4, color: '#C5192D', az: 'Keyfiyyətli Təhsil', en: 'Quality Education' },
-      { id: 5, color: '#FF3A21', az: 'Gender Bərabərliyi', en: 'Gender Equality' },
-      { id: 10, color: '#DD1367', az: 'Bərabərsizliyin Azaldılması', en: 'Reduced Inequalities' },
-      { id: 13, color: '#3F7E44', az: 'İqlim Dəyişikliyi ilə Mübarizə', en: 'Climate Action' },
-      { id: 17, color: '#19486A', az: 'Məqsədlər üçün Tərəfdaşlıq', en: 'Partnerships for the Goals' }
-    ];
+      /* 6. KPI COUNT-UP ANIMATION */
+      function initMetricCounters() {
+        const els = document.querySelectorAll('.metric-value');
+        const run = (el) => {
+          if (el.dataset.done) return;
+          el.dataset.done = '1';
+          const target = parseFloat(el.dataset.target);
+          const dec = parseInt(el.dataset.decimals || '0', 10);
+          const start = performance.now();
+          const dur = 1050;
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / dur);
+            const val = target * (1 - Math.pow(1 - p, 3));
+            el.textContent = dec ? val.toFixed(dec) : Math.round(val);
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = dec ? target.toFixed(dec) : target;
+          };
+          requestAnimationFrame(tick);
+        };
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); }
+            });
+          }, { threshold: 0.25 });
+          els.forEach((el) => obs.observe(el));
+        } else {
+          els.forEach(run);
+        }
+      }
 
-    const regions = [
-      'Bakı', 'Sumqayıt', 'Gəncə', 'Abşeron', 'Xırdalan', 'Mingəçevir', 'Lənkəran', 'Şəki',
-      'Naxçıvan', 'Şirvan', 'Quba', 'Qusar', 'Xaçmaz', 'Şamaxı', 'İsmayıllı', 'Qəbələ',
-      'Oğuz', 'Zaqatala', 'Balakən', 'Qax', 'Ağdaş', 'Göyçay', 'Yevlax', 'Bərdə',
-      'Tərtər', 'Ağdam', 'Füzuli', 'Şuşa', 'Xankəndi', 'Tovuz', 'Qazax', 'Ağstafa',
-      'Şəmkir', 'Goranboy', 'Salyan', 'Neftçala', 'Masallı', 'Astara', 'Cəlilabad'
-    ];
+      /* 7. PROJECTS: DONUT, BARS & MODAL */
+      function renderProjects() {
+        const svg = document.getElementById('donut-svg');
+        const cardsEl = document.getElementById('project-cards-container');
+        const barsEl = document.getElementById('view-bars');
+        svg.querySelectorAll('.donut-seg').forEach((n) => n.remove());
+        cardsEl.innerHTML = '';
+        barsEl.innerHTML = '';
 
-    const universities = [
-      { code: 'ADA', full: 'ADA Universiteti' },
-      { code: 'UFAZ', full: 'Azərbaycan-Fransız Universiteti (UFAZ)' },
-      { code: 'UNEC', full: 'Azərbaycan Dövlət İqtisad Universiteti (UNEC)' },
-      { code: 'BDU', full: 'Bakı Dövlət Universiteti (BDU)' },
-      { code: 'BHOS', full: 'Bakı Ali Neft Məktəbi (BANM / BHOS)' },
-      { code: 'ADNSU', full: 'Azərbaycan Dövlət Neft və Sənaye Universiteti' },
-      { code: 'AzTU', full: 'Azərbaycan Texniki Universiteti' },
-      { code: 'ADPU', full: 'Azərbaycan Dövlət Pedaqoji Universiteti' },
-      { code: 'DİA', full: 'Azərbaycan Respublikası Prezidenti yanında Dövlət İdarəçilik Akademiyası' },
-      { code: 'ATU', full: 'Azərbaycan Tibb Universiteti' },
-      { code: 'Khazar', full: 'Xəzər Universiteti' },
-      { code: 'WCU', full: 'Qərbi Kaspi Universiteti' }
-    ];
+        const r = 82, circ = 2 * Math.PI * r;
+        let cum = 0;
 
-    const timelineData = [
-      { q: 'Q1', dateAz: 'Yanvar – Mart 2026', dateEn: 'Jan – Mar 2026', color: '#0077b6', titleAz: 'İlin açılışı və tələbə icmasının formalaşması', titleEn: '2026 kickoff and student community growth', descAz: 'İlk açıq sessiyalar və İnteraktiv Case Workshop seriyasının başlanması.', descEn: 'Opening sessions and launch of the Interactive Case Workshop series.' },
-      { q: 'Q2', dateAz: 'Aprel – İyun 2026', dateEn: 'Apr – Jun 2026', color: '#3F7E44', titleAz: 'İqlim Müzakirələri dalğası', titleEn: 'Climate Discussions wave', descAz: 'Universitetlərdə 128 qeydiyyatla ən böyük layihə seriyamızın həyata keçirilməsi.', descEn: 'Delivered our largest series with 128 registrations across partner campuses.' },
-      { q: 'Q3', dateAz: 'İyul – Sentyabr 2026', dateEn: 'Jul – Sep 2026', color: '#FD6925', titleAz: 'NomadYouth Konsultasiya və regionlarla əlaqə', titleEn: 'NomadYouth Consultations & regional outreach', descAz: 'Yay dövründə mentorluq görüşləri və 39 bölgədən gənclərin cəlbi.', descEn: 'Summer mentoring meetings expanding participation to 39 regions.' },
-      { q: 'Q4', dateAz: 'Oktyabr – Dekabr 2026', dateEn: 'Oct – Dec 2026', color: '#DD1367', titleAz: 'Fərqli Dünya, Bərabər Gələcək və illik yekun', titleEn: 'Different World, Equal Future & year-end review', descAz: '110 qeydiyyatla bərabərlik sessiyaları və 2027 planlaşdırması.', descEn: 'Equality sessions reaching 110 registrations and planning for 2027.' }
-    ];
+        PROJECTS.forEach((p) => {
+          const frac = p.count / TOTAL_REG;
+          const dash = Math.max(frac * circ - 2.5, 1);
+          const offset = -(cum * circ);
+          cum += frac;
 
-    let currentLang = 'az';
-    let activeSdg = null;
-    let activeQuarter = 'all';
-    const totalRegs = projects.reduce((s, p) => s + p.count, 0);
+          const isMatch = !selectedSdg || p.sdgs.includes(selectedSdg);
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2400);
-    }
+          // Donut segment
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', '110'); c.setAttribute('cy', '110'); c.setAttribute('r', String(r));
+          c.setAttribute('fill', 'none'); c.setAttribute('stroke', p.color);
+          c.setAttribute('stroke-width', isMatch && selectedSdg ? '30' : '26');
+          c.setAttribute('stroke-dasharray', `${dash} ${circ}`);
+          c.setAttribute('stroke-dashoffset', String(offset));
+          c.setAttribute('class', 'donut-seg');
+          c.style.opacity = isMatch ? '1' : '0.28';
+          c.addEventListener('mouseenter', () => setDonutCenter(p));
+          c.addEventListener('mouseleave', () => setDonutCenter(null));
+          c.addEventListener('click', () => openProjectModal(p.id));
+          svg.appendChild(c);
 
-    function applyTranslations() {
-      const dict = i18n[currentLang];
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (!dict[key]) return;
-        if (dict[key].includes('<strong>')) el.innerHTML = dict[key];
-        else el.textContent = dict[key];
-      });
-      renderProjects();
-      renderSdgs();
-      renderTimeline();
-      renderUniversities(document.getElementById('uniSearch').value);
-      document.getElementById('regionSearch').placeholder = currentLang === 'az'
-        ? 'Bölgə axtar (məs. Gəncə, Sumqayıt)...'
-        : 'Search region (e.g. Ganja, Sumgayit)...';
-      document.getElementById('uniSearch').placeholder = currentLang === 'az'
-        ? 'Universitet axtar...'
-        : 'Search university...';
-    }
+          const sdgBadgesHtml = p.sdgs.map((num) =>
+            `<span class="sdg-mini-tag" style="background:${SDGS[num].color}">SDG ${num}</span>`
+          ).join('');
 
-    function renderProjects() {
-      const svg = document.getElementById('donutSvg');
-      const list = document.getElementById('projectList');
-      const radius = 68;
-      const circumference = 2 * Math.PI * radius;
-      let offset = 0;
+          // Card (Donut view)
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'proj-card' + (selectedSdg ? (isMatch ? ' highlighted' : ' dimmed') : '');
+          if (selectedSdg && isMatch) card.style.borderColor = p.color;
+          card.innerHTML = `
+            <div class="proj-card-top">
+              <div class="proj-count-row">
+                <span class="proj-count" style="color:${p.color}">${p.count}</span>
+                <span class="proj-pct">${p.pct.toFixed(1)}%</span>
+              </div>
+              <span class="proj-more">${I18N[lang].moreDetails}</span>
+            </div>
+            <div class="proj-name">${p[lang].name}</div>
+            <div class="proj-meta"><div class="sdg-mini-tags">${sdgBadgesHtml}</div></div>
+          `;
+          card.addEventListener('mouseenter', () => setDonutCenter(p));
+          card.addEventListener('mouseleave', () => setDonutCenter(null));
+          card.addEventListener('click', () => openProjectModal(p.id));
+          cardsEl.appendChild(card);
 
-      svg.innerHTML = '';
-      list.innerHTML = '';
-
-      projects.forEach(p => {
-        const pct = (p.count / totalRegs) * 100;
-        const dash = (p.count / totalRegs) * circumference;
-        const isMatch = !activeSdg || p.sdgs.includes(activeSdg);
-
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', '90');
-        circle.setAttribute('cy', '90');
-        circle.setAttribute('r', radius);
-        circle.setAttribute('stroke', p.color);
-        circle.setAttribute('stroke-dasharray', `${dash} ${circumference - dash}`);
-        circle.setAttribute('stroke-dashoffset', -offset);
-        circle.setAttribute('class', `donut-slice${isMatch ? '' : ' is-dim'}`);
-        circle.setAttribute('aria-label', `${currentLang === 'az' ? p.nameAz : p.nameEn}: ${p.count}`);
-        circle.addEventListener('mouseenter', () => {
-          document.getElementById('donutCenterNum').textContent = p.count;
-          document.getElementById('donutCenterLbl').textContent = `${pct.toFixed(1)}%`;
+          // Bar (Bars view)
+          const barCard = document.createElement('button');
+          barCard.type = 'button';
+          barCard.className = 'proj-card' + (selectedSdg ? (isMatch ? ' highlighted' : ' dimmed') : '');
+          if (selectedSdg && isMatch) barCard.style.borderColor = p.color;
+          barCard.innerHTML = `
+            <div class="proj-card-top">
+              <span class="proj-name">${p[lang].name}</span>
+              <div class="proj-count-row">
+                <span class="proj-count" style="font-size:1.25rem; color:${p.color}">${p.count}</span>
+                <span class="proj-pct">${p.pct.toFixed(1)}%</span>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-w="${p.pct}%" style="background:${p.color}; width:${chartView === 'bars' ? p.pct + '%' : '0%'}"></div></div>
+            <div class="proj-meta" style="margin-top:6px;">
+              <div class="sdg-mini-tags">${sdgBadgesHtml}</div>
+              <span class="proj-more">${I18N[lang].moreDetails}</span>
+            </div>
+          `;
+          barCard.addEventListener('click', () => openProjectModal(p.id));
+          barsEl.appendChild(barCard);
         });
-        circle.addEventListener('mouseleave', () => {
-          document.getElementById('donutCenterNum').textContent = totalRegs;
-          document.getElementById('donutCenterLbl').textContent = i18n[currentLang].donutTotal;
-        });
-        circle.addEventListener('click', () => openProjectModal(p));
-        svg.appendChild(circle);
-        offset += dash;
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `proj-item${isMatch ? '' : ' is-dim'}`;
-        btn.style.setProperty('--proj-color', p.color);
-        btn.innerHTML = `
-          <div class="proj-top">
-            <span class="proj-name"><span class="dot"></span>${currentLang === 'az' ? p.nameAz : p.nameEn}</span>
-            <span class="proj-meta"><strong class="proj-num">${p.count}</strong> · <span class="proj-pct">${pct.toFixed(1)}%</span></span>
+        setDonutCenter(null);
+      }
+
+      function setDonutCenter(p) {
+        const val = document.getElementById('donut-center-val');
+        const lbl = document.getElementById('donut-center-lbl');
+        const pct = document.getElementById('donut-center-pct');
+        if (p) {
+          val.textContent = p.count;
+          val.style.color = p.color;
+          lbl.textContent = p[lang].name;
+          pct.textContent = p.pct.toFixed(1) + '%';
+        } else {
+          val.textContent = TOTAL_REG;
+          val.style.color = 'var(--forest)';
+          lbl.textContent = I18N[lang].totalReg;
+          pct.textContent = '100%';
+        }
+      }
+
+      function openProjectModal(projId) {
+        const p = PROJECTS.find((x) => x.id === projId);
+        if (!p) return;
+        const body = document.getElementById('modal-proj-body');
+        const outcomesHtml = p[lang].outcomes.map((o) => `<li>${o}</li>`).join('');
+        const sdgBtnsHtml = p.sdgs.map((num) =>
+          `<button type="button" class="sdg-mini-tag" data-jump-sdg="${num}" style="background:${SDGS[num].color}; padding:6px 12px; font-size:0.78rem;">SDG ${num}: ${SDGS[num][lang].title}</button>`
+        ).join('');
+
+        body.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; padding-right:34px;">
+            <span style="font-size:2rem; font-weight:900; color:${p.color}; line-height:1;">${p.count}</span>
+            <span class="proj-pct">${p.pct.toFixed(1)}% • ${I18N[lang].regUnit}</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-          <div class="sdg-chips-mini">
-            ${p.sdgs.map(sid => {
-              const s = sdgs.find(x => x.id === sid);
-              return `<span class="sdg-mini" style="background:${s.color}">SDG ${sid}</span>`;
-            }).join('')}
-          </div>
+          <h3 id="modal-proj-title" style="font-size:1.3rem; font-weight:900; color:var(--forest); margin-bottom:10px;">${p[lang].name}</h3>
+          <p style="font-size:0.9rem; color:var(--forest-muted); line-height:1.55;">${p[lang].summary}</p>
+          <div style="font-size:0.82rem; font-weight:800; color:var(--forest); margin-top:16px;">${I18N[lang].modalOutcomes}</div>
+          <ul class="modal-outcomes">${outcomesHtml}</ul>
+          <div style="font-size:0.82rem; font-weight:800; color:var(--forest); margin-bottom:8px;">${I18N[lang].modalSdgs}</div>
+          <div class="sdg-mini-tags">${sdgBtnsHtml}</div>
         `;
-        btn.addEventListener('click', () => openProjectModal(p));
-        list.appendChild(btn);
-      });
-    }
 
-    function renderSdgs() {
-      const grid = document.getElementById('sdgGrid');
-      const clearBtn = document.getElementById('clearSdgFilter');
-      clearBtn.classList.toggle('hidden', !activeSdg);
-      grid.innerHTML = '';
-
-      sdgs.forEach(s => {
-        const count = projects.filter(p => p.sdgs.includes(s.id)).length;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `sdg-tile${activeSdg === s.id ? ' active' : ''}`;
-        btn.style.setProperty('--sdg-color', s.color);
-        btn.innerHTML = `
-          <div class="sdg-num">SDG ${s.id}</div>
-          <div class="sdg-name">${currentLang === 'az' ? s.az : s.en}</div>
-          <div class="sdg-count">${count} ${currentLang === 'az' ? 'layihə' : 'projects'}</div>
-        `;
-        btn.addEventListener('click', () => {
-          activeSdg = activeSdg === s.id ? null : s.id;
-          renderSdgs();
-          renderProjects();
-          if (activeSdg) document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        body.querySelectorAll('[data-jump-sdg]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedSdg = parseInt(btn.dataset.jumpSdg, 10);
+            closeModal('project-modal');
+            renderSdgMatrix();
+            renderProjects();
+            document.getElementById('sdg-matrix').scrollIntoView({ behavior: 'smooth' });
+          });
         });
-        grid.appendChild(btn);
-      });
-    }
 
-    function renderRegions(query = '') {
-      const q = query.trim().toLowerCase();
-      const wrap = document.getElementById('regionChips');
-      wrap.innerHTML = regions
-        .filter(r => r.toLowerCase().includes(q))
-        .map(r => `<span class="chip">${r}</span>`)
-        .join('');
-    }
+        openModal('project-modal');
+      }
 
-    function renderUniversities(query = '') {
-      const q = query.trim().toLowerCase();
-      const wrap = document.getElementById('uniChips');
-      const detail = document.getElementById('uniDetail');
-      wrap.innerHTML = '';
+      /* 8. SDG ALIGNMENT MATRIX */
+      function renderSdgMatrix() {
+        const grid = document.getElementById('sdg-tiles-grid');
+        const detail = document.getElementById('sdg-detail-box');
+        grid.innerHTML = '';
 
-      universities
-        .filter(u => u.code.toLowerCase().includes(q) || u.full.toLowerCase().includes(q))
-        .forEach(u => {
+        Object.values(SDGS).forEach((s) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'chip chip-btn';
-          btn.textContent = u.code;
+          btn.className = 'sdg-tile' + (selectedSdg ? (selectedSdg === s.num ? ' active' : ' inactive') : '');
+          btn.style.background = s.color;
+          btn.innerHTML = `
+            <span class="sdg-tile-num">SDG ${s.num}</span>
+            <span class="sdg-tile-title">${s[lang].title}</span>
+          `;
           btn.addEventListener('click', () => {
-            wrap.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            detail.textContent = `${u.code} — ${u.full}`;
-            detail.classList.remove('hidden');
+            selectedSdg = selectedSdg === s.num ? null : s.num;
+            renderSdgMatrix();
+            renderProjects();
+          });
+          grid.appendChild(btn);
+        });
+
+        if (selectedSdg) {
+          const s = SDGS[selectedSdg];
+          const aligned = PROJECTS.filter((p) => p.sdgs.includes(selectedSdg));
+          detail.innerHTML = `
+            <div class="sdg-detail-head">
+              <span class="sdg-detail-badge" style="background:${s.color}">SDG ${s.num}</span>
+              <span class="sdg-detail-title">${s[lang].title}</span>
+            </div>
+            <p class="sdg-detail-desc">${s[lang].desc}</p>
+            <div style="font-size:0.78rem; font-weight:800; color:var(--forest); margin-bottom:8px;">${I18N[lang].sdgAlignedProjects}</div>
+            <div class="sdg-aligned-list">
+              ${aligned.map((p) => `<button type="button" class="sdg-aligned-chip" data-open-proj="${p.id}">${p[lang].name} (${p.count})</button>`).join('')}
+            </div>
+          `;
+        } else {
+          detail.innerHTML = `
+            <div class="sdg-detail-head">
+              <span class="sdg-detail-badge" style="background:var(--forest)">2026</span>
+              <span class="sdg-detail-title">${I18N[lang].sdgAllTitle}</span>
+            </div>
+            <p class="sdg-detail-desc">${I18N[lang].sdgAllDesc}</p>
+            <div class="sdg-aligned-list">
+              ${PROJECTS.map((p) => `<button type="button" class="sdg-aligned-chip" data-open-proj="${p.id}">${p[lang].name} (${p.count})</button>`).join('')}
+            </div>
+          `;
+        }
+
+        detail.querySelectorAll('[data-open-proj]').forEach((b) => {
+          b.addEventListener('click', () => openProjectModal(b.dataset.openProj));
+        });
+      }
+
+      /* 9. REGIONAL REACH (MAP + 39 CHIPS) */
+      function renderZonePills() {
+        const wrap = document.getElementById('zone-pills');
+        wrap.innerHTML = '';
+        ZONES.forEach((z) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'zone-pill' + (selectedZone === z.id ? ' active' : '');
+          btn.textContent = z[lang];
+          btn.addEventListener('click', () => {
+            selectedZone = z.id;
+            updateMapZones();
+            renderZonePills();
+            renderRegions();
           });
           wrap.appendChild(btn);
         });
-
-      const extra = document.createElement('span');
-      extra.className = 'chip chip-extra';
-      extra.textContent = i18n[currentLang].extraSessions;
-      wrap.appendChild(extra);
-    }
-
-    function renderTimeline() {
-      const list = document.getElementById('timelineList');
-      list.innerHTML = timelineData
-        .filter(t => activeQuarter === 'all' || t.q === activeQuarter)
-        .map(t => `
-          <div class="tl-item" style="--tl-color:${t.color}">
-            <div class="tl-date">${t.q} · ${currentLang === 'az' ? t.dateAz : t.dateEn}</div>
-            <div class="tl-title">${currentLang === 'az' ? t.titleAz : t.titleEn}</div>
-            <p class="tl-desc">${currentLang === 'az' ? t.descAz : t.descEn}</p>
-          </div>
-        `).join('');
-    }
-
-    function openProjectModal(p) {
-      const modal = document.getElementById('projectModal');
-      const pct = ((p.count / totalRegs) * 100).toFixed(1);
-      document.getElementById('modalContent').innerHTML = `
-        <div style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.76rem;font-weight:700;color:${p.color};margin-bottom:0.4rem;">
-          <span class="dot" style="--proj-color:${p.color}"></span>${p.count} ${i18n[currentLang].regUnit} (${pct}%)
-        </div>
-        <h3 id="modalTitle" style="margin:0 0 0.6rem;font-size:1.25rem;">${currentLang === 'az' ? p.nameAz : p.nameEn}</h3>
-        <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.94rem;">${currentLang === 'az' ? p.descAz : p.descEn}</p>
-        <div class="sdg-chips-mini">
-          ${p.sdgs.map(sid => {
-            const s = sdgs.find(x => x.id === sid);
-            return `<span class="sdg-mini" style="background:${s.color};padding:0.25rem 0.6rem;">SDG ${sid}: ${currentLang === 'az' ? s.az : s.en}</span>`;
-          }).join('')}
-        </div>
-      `;
-      modal.classList.add('active');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('modal-open');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('projectModal');
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('modal-open');
-    }
-
-    function shareReport() {
-      const url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: document.title, url }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(() => showToast(i18n[currentLang].copied));
-      } else {
-        showToast(url);
       }
-    }
 
-    // Event Wiring
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentLang = btn.dataset.lang;
-        applyTranslations();
-      });
-    });
-
-    document.querySelectorAll('.toggle-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const showDonut = btn.dataset.view === 'donut';
-        document.getElementById('donutContainer').classList.toggle('hidden', !showDonut);
-        document.getElementById('projectsLayout').style.gridTemplateColumns = showDonut ? '' : '1fr';
-      });
-    });
-
-    document.getElementById('clearSdgFilter').addEventListener('click', () => {
-      activeSdg = null;
-      renderSdgs();
-      renderProjects();
-    });
-
-    document.getElementById('regionSearch').addEventListener('input', e => renderRegions(e.target.value));
-    document.getElementById('uniSearch').addEventListener('input', e => renderUniversities(e.target.value));
-
-    document.querySelectorAll('#quarterFilters .filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#quarterFilters .filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeQuarter = btn.dataset.q;
-        renderTimeline();
-      });
-    });
-
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
-    document.getElementById('shareBtnTop').addEventListener('click', shareReport);
-    document.getElementById('shareBtnFooter').addEventListener('click', shareReport);
-
-    // Modal a11y: close button, backdrop click, Escape key
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    document.getElementById('projectModal').addEventListener('click', e => {
-      if (e.target.id === 'projectModal') closeModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    // Reading Progress Bar
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-      document.getElementById('progressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    }, { passive: true });
-
-    // KPI Count-Up
-    document.querySelectorAll('[data-count]').forEach(el => {
-      const target = parseFloat(el.dataset.count);
-      const decimals = parseInt(el.dataset.decimals || '0', 10);
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { el.textContent = target.toFixed(decimals); return; }
-      const start = performance.now();
-      const duration = 900;
-      const tick = now => {
-        const p = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = (target * eased).toFixed(decimals);
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-
-    // Scroll Reveal Observer
-    (function initReveals() {
-      const els = document.querySelectorAll('.reveal');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('is-visible'));
-        return;
-      }
-      const obs = new IntersectionObserver((entries, o) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('is-visible'); o.unobserve(e.target); }
+      function updateMapZones() {
+        document.querySelectorAll('.map-zone').forEach((path) => {
+          path.classList.toggle('active', path.dataset.zone === selectedZone);
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
-      els.forEach(el => obs.observe(el));
-    })();
+      }
 
-    // Init
-    applyTranslations();
-    renderRegions();
+      function renderRegions() {
+        const q = (document.getElementById('region-search').value || '').trim().toLowerCase();
+        const chipsEl = document.getElementById('regions-chips');
+        const countEl = document.getElementById('region-count-label');
+        const resetBtn = document.getElementById('btn-region-reset');
+
+        const filtered = REGIONS_39.filter((r) => {
+          const matchZone = selectedZone === 'all' || r.zone === selectedZone;
+          const matchQuery = !q || r.name.toLowerCase().includes(q);
+          return matchZone && matchQuery;
+        });
+
+        countEl.textContent = `${filtered.length} / 39 ${I18N[lang].regionsWord}`;
+        resetBtn.classList.toggle('hidden', selectedZone === 'all' && !q);
+
+        chipsEl.innerHTML = filtered.map((r) => `<span class="region-chip">${r.name}</span>`).join('');
+      }
+
+      /* 10. 2026 TIMELINE */
+      function renderTimeline() {
+        const filtersEl = document.getElementById('quarter-filters');
+        const listEl = document.getElementById('timeline-list');
+        const quarters = [
+          { id: 'all', az: 'Hamısı', en: 'All' },
+          { id: 'Q1', az: 'R1', en: 'Q1' },
+          { id: 'Q2', az: 'R2', en: 'Q2' },
+          { id: 'Q3', az: 'R3', en: 'Q3' },
+          { id: 'Q4', az: 'R4', en: 'Q4' }
+        ];
+
+        filtersEl.innerHTML = '';
+        quarters.forEach((q) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quarter-btn' + (selectedQuarter === q.id ? ' active' : '');
+          b.textContent = q[lang];
+          b.addEventListener('click', () => {
+            selectedQuarter = q.id;
+            renderTimeline();
+          });
+          filtersEl.appendChild(b);
+        });
+
+        const visible = TIMELINE_EVENTS.filter((ev) => selectedQuarter === 'all' || ev.q === selectedQuarter);
+        listEl.innerHTML = visible.map((ev) => `
+          <article class="timeline-item">
+            <span class="timeline-dot" style="background:${ev.color}"></span>
+            <div class="timeline-top">
+              <span class="timeline-date">${ev[lang].date}</span>
+              <span class="timeline-badge" style="background:${ev.color}">${ev[lang].badge}</span>
+            </div>
+            <h3 class="timeline-title">${ev[lang].title}</h3>
+            <p class="timeline-desc">${ev[lang].desc}</p>
+          </article>
+        `).join('');
+      }
+
+      /* 11. PARTICIPATING UNIVERSITIES */
+      function renderUniversities() {
+        const q = (document.getElementById('uni-search').value || '').trim().toLowerCase();
+        const grid = document.getElementById('uni-grid');
+        const empty = document.getElementById('uni-empty');
+
+        const filtered = UNIVERSITIES.filter((u) =>
+          u.short.toLowerCase().includes(q) ||
+          u.az.toLowerCase().includes(q) ||
+          u.en.toLowerCase().includes(q)
+        );
+
+        grid.innerHTML = '';
+        empty.classList.toggle('hidden', filtered.length > 0);
+
+        filtered.forEach((u) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'glass-pill uni-pill' + (selectedUni === u.short ? ' selected' : '');
+          btn.style.color = u.color;
+          if (selectedUni === u.short) btn.style.borderColor = u.color;
+          btn.textContent = u.short;
+          btn.addEventListener('click', () => {
+            selectedUni = u.short;
+            updateUniBanner(u);
+            renderUniversities();
+          });
+          grid.appendChild(btn);
+        });
+
+        if (selectedUni) {
+          const found = UNIVERSITIES.find((u) => u.short === selectedUni);
+          if (found) updateUniBanner(found);
+        }
+      }
+
+      function updateUniBanner(u) {
+        const badge = document.getElementById('uni-banner-badge');
+        const text = document.getElementById('uni-banner-text');
+        badge.textContent = u.short;
+        badge.style.background = u.color;
+        text.textContent = `${u.az} — ${u.en}`;
+      }
+
+      /* 12. PARTICIPANT VOICES & PHOTO STRIP */
+      function renderVoicesCarousel() {
+        const track = document.getElementById('voices-carousel');
+        track.innerHTML = MOMENTS_AND_VOICES.map((item) => {
+          if (item.type === 'moment') {
+            return `
+              <article class="moment-card">
+                <!-- Replace the div below with <img src="YOUR_EVENT_PHOTO_URL.jpg" alt="..." style="width:100%;height:145px;object-fit:cover;"> when adding real event photos -->
+                <div class="moment-visual" style="background:${item.gradient};">
+                  <span class="moment-tag">${item[lang].tag}</span>
+                  <svg width="56" height="56" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+                  </svg>
+                </div>
+                <div class="moment-body">
+                  <h3 class="moment-title">${item[lang].title}</h3>
+                  <p class="moment-caption">${item[lang].caption}</p>
+                </div>
+              </article>
+            `;
+          }
+          return `
+            <article class="quote-card">
+              <div>
+                <div class="quote-mark">“</div>
+                <p class="quote-text">${item[lang].text}</p>
+              </div>
+              <div>
+                <div class="quote-author">${item[lang].author}</div>
+                <div class="quote-role">${item[lang].role}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* 13. MODALS, TOAST, LANGUAGE SWITCH & SHARE */
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (I18N[lang][key]) el.textContent = I18N[lang][key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.dataset.i18nPlaceholder;
+          if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+        });
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          const active = b.dataset.lang === lang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        renderProjects();
+        renderSdgMatrix();
+        renderZonePills();
+        renderRegions();
+        renderTimeline();
+        renderUniversities();
+        renderVoicesCarousel();
+      }
+
+      function copyFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      /* 14. EVENT LISTENERS & INIT */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderSDGWheel();
+        initScrollProgress();
+        initMetricCounters();
+        applyLanguage();
+
+        // Language buttons
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            if (lang !== b.dataset.lang) {
+              lang = b.dataset.lang;
+              applyLanguage();
+            }
+          });
+        });
+
+        // Print / PDF buttons
+        ['btn-print-top', 'btn-print-footer'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', () => window.print());
+        });
+
+        // Chart View Toggle
+        const btnDonut = document.getElementById('btn-view-donut');
+        const btnBars = document.getElementById('btn-view-bars');
+        const viewDonut = document.getElementById('view-donut');
+        const viewBars = document.getElementById('view-bars');
+
+        btnDonut.addEventListener('click', () => {
+          chartView = 'donut';
+          viewDonut.classList.remove('hidden'); viewBars.classList.add('hidden');
+          btnDonut.classList.add('active'); btnBars.classList.remove('active');
+        });
+        btnBars.addEventListener('click', () => {
+          chartView = 'bars';
+          viewDonut.classList.add('hidden'); viewBars.classList.remove('hidden');
+          btnBars.classList.add('active'); btnDonut.classList.remove('active');
+          requestAnimationFrame(() => {
+            viewBars.querySelectorAll('.bar-fill').forEach((b) => { b.style.width = b.dataset.w; });
+          });
+        });
+
+        // SDG Reset
+        document.getElementById('btn-sdg-reset').addEventListener('click', () => {
+          selectedSdg = null;
+          renderSdgMatrix();
+          renderProjects();
+        });
+
+        // Map Zones
+        document.querySelectorAll('.map-zone').forEach((path) => {
+          path.addEventListener('click', () => {
+            selectedZone = selectedZone === path.dataset.zone ? 'all' : path.dataset.zone;
+            updateMapZones();
+            renderZonePills();
+            renderRegions();
+          });
+        });
+
+        // Region search & reset
+        document.getElementById('region-search').addEventListener('input', renderRegions);
+        document.getElementById('btn-region-reset').addEventListener('click', () => {
+          selectedZone = 'all';
+          document.getElementById('region-search').value = '';
+          updateMapZones();
+          renderZonePills();
+          renderRegions();
+        });
+
+        // University search
+        document.getElementById('uni-search').addEventListener('input', renderUniversities);
+
+        // Voices Carousel arrows
+        const track = document.getElementById('voices-carousel');
+        document.getElementById('carousel-prev').addEventListener('click', () => track.scrollBy({ left: -290, behavior: 'smooth' }));
+        document.getElementById('carousel-next').addEventListener('click', () => track.scrollBy({ left: 290, behavior: 'smooth' }));
+
+        // 2027 CTA Modals
+        document.getElementById('btn-open-volunteer').addEventListener('click', () => {
+          ctaMode = 'volunteer';
+          document.getElementById('modal-cta-title').textContent = I18N[lang].ctaVolunteer;
+          document.getElementById('modal-cta-desc').textContent = lang === 'az'
+            ? '2027-ci il SDG Youth Community könüllü komandasına qoşulmaq üçün məlumatlarınızı qeyd edin.'
+            : 'Leave your details to join the 2027 SDG Youth Community volunteer team.';
+          openModal('cta-modal');
+        });
+        document.getElementById('btn-open-partner').addEventListener('click', () => {
+          ctaMode = 'partner';
+          document.getElementById('modal-cta-title').textContent = I18N[lang].ctaPartner;
+          document.getElementById('modal-cta-desc').textContent = lang === 'az'
+            ? 'Universitet, QHT və ya korporativ tərəfdaşlıq təklifiniz üçün əlaqə məlumatlarınızı paylaşın.'
+            : 'Share your contact details for university, NGO, or corporate partnership inquiries.';
+          openModal('cta-modal');
+        });
+        document.getElementById('cta-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          e.target.reset();
+          closeModal('cta-modal');
+          showToast(I18N[lang].toastSubmitted);
+        });
+
+        // Close modals via X, backdrop, or Escape
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModal('project-modal');
+            closeModal('cta-modal');
+          }
+        });
+
+        // Share button
+        document.getElementById('btn-share').addEventListener('click', async () => {
+          const url = window.location.href && !window.location.href.startsWith('about:') ? window.location.href : 'https://sdgyouth.az';
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: 'SDG Youth Community — 2026 Impact Report', url });
+              showToast(I18N[lang].toastShared);
+              return;
+            } catch (e) { /* fallback to copy */ }
+          }
+          copyFallback(url);
+          showToast(I18N[lang].toastCopied);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
